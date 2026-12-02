@@ -52,7 +52,7 @@ export default function FinalCta() {
                 <a
                   href={whatsappLink(offer.cta.message)}
                   {...external}
-                  className={`mt-7 self-start px-5 sm:px-6 py-2.5 sm:py-3 rounded-full text-sm font-semibold transition-colors ${
+                  className={`mt-7 self-start px-5 sm:px-6 py-2.5 sm:py-3 rounded-2xl text-sm font-semibold transition-colors ${
                     i === 0
                       ? 'bg-white text-page hover:bg-white/90'
                       : 'liquid-glass text-white hover:bg-white/10'

@@ -232,7 +232,7 @@ export default function InsideTheMotor() {
             >
               <button
                 onClick={() => setExploded((e) => !e)}
-                className="!absolute top-3 right-3 sm:top-4 sm:right-4 z-10 liquid-glass rounded-full px-4 py-1.5 text-white text-xs font-medium hover:bg-white/10 transition-colors"
+                className="!absolute top-3 right-3 sm:top-4 sm:right-4 z-10 liquid-glass rounded-2xl px-4 py-1.5 text-white text-xs font-medium hover:bg-white/10 transition-colors"
               >
                 {exploded ? 'Assemble' : 'Explode'}
               </button>

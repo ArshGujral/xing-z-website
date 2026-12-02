@@ -57,13 +57,13 @@ export default function ConfiguratorTeaser() {
             <a
               href={whatsappLink(product ? quoteMessage(product, []) : "Hi Xing-Z, I'd like a quote for a 996 Exhaust motor.")}
               {...external}
-              className="px-5 sm:px-6 py-2.5 sm:py-3 bg-white text-page text-sm font-semibold rounded-full hover:bg-white/90 transition-colors"
+              className="px-5 sm:px-6 py-2.5 sm:py-3 bg-white text-page text-sm font-semibold rounded-2xl hover:bg-white/90 transition-colors"
             >
               Quote the 996 Exhaust
             </a>
             <a
               href={asset(pages.configurator)}
-              className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 liquid-glass rounded-full text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+              className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 liquid-glass rounded-2xl text-white text-sm font-semibold hover:bg-white/10 transition-colors"
             >
               Explore 3D models
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

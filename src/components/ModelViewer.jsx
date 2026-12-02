@@ -277,11 +277,11 @@ export default function ModelViewer({ modelId, product, variants = [], photo, al
       )}
       {entry && status === 'ready' && (
         <div className={`absolute flex gap-2 ${preview ? 'left-3 top-3' : 'right-4 top-14 sm:top-4'}`}>
-          <button type="button" className="rounded-full border border-white/15 bg-page/80 px-3 py-2 text-xs text-white" aria-pressed={rotating}
+          <button type="button" className="rounded-2xl border border-white/15 bg-page/80 px-3 py-2 text-xs text-white" aria-pressed={rotating}
             onClick={toggleRotation}>
             {rotationLabel}
           </button>
-          <button type="button" className="rounded-full border border-white/15 bg-page/80 px-3 py-2 text-xs text-white"
+          <button type="button" className="rounded-2xl border border-white/15 bg-page/80 px-3 py-2 text-xs text-white"
             onClick={resetView}>Reset view</button>
         </div>
       )}

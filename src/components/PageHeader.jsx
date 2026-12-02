@@ -34,7 +34,7 @@ export default function PageHeader({ links = [], action = true }) {
               <a
                 href={whatsappLink()}
                 {...external}
-                className="hidden sm:inline-flex liquid-glass rounded-full px-5 py-2 text-white text-sm font-medium whitespace-nowrap"
+                className="hidden sm:inline-flex liquid-glass rounded-2xl px-5 py-2 text-white text-sm font-medium whitespace-nowrap"
               >
                 Get a quote
               </a>

@@ -24,7 +24,7 @@ function Chip({ selected, dim, onClick, children, title }) {
       onClick={onClick}
       aria-pressed={selected}
       title={title}
-      className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-colors ${
+      className={`px-3.5 py-1.5 rounded-2xl text-sm font-medium transition-colors ${
         selected
           ? 'bg-white text-page'
           : dim
@@ -213,7 +213,7 @@ export default function Configurator() {
                               role="switch"
                               aria-checked={on}
                               onClick={() => toggleVariant(v)}
-                              className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                              className={`inline-flex items-center gap-2 rounded-2xl px-3.5 py-1.5 text-sm font-medium transition-colors ${
                                 on ? 'bg-[#229784]/20 text-white' : 'bg-white/[0.06] text-white/80 hover:bg-white/[0.12]'
                               }`}
                             >
@@ -254,7 +254,7 @@ export default function Configurator() {
                     <a
                       href={whatsappLink(quoteMessage(product, variants))}
                       {...external}
-                      className="mt-5 flex items-center justify-center w-full px-6 py-3 bg-white text-page text-sm font-semibold rounded-full hover:bg-white/90 transition-colors"
+                      className="mt-5 flex items-center justify-center w-full px-6 py-3 bg-white text-page text-sm font-semibold rounded-2xl hover:bg-white/90 transition-colors"
                     >
                       Get a quote on WhatsApp
                     </a>

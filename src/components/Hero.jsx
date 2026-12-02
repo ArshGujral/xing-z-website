@@ -236,7 +236,7 @@ export default function Hero() {
               <a
                 href={whatsappLink()}
                 {...external}
-                className="liquid-glass rounded-full px-5 py-2 text-white text-sm font-medium whitespace-nowrap"
+                className="liquid-glass rounded-2xl px-5 py-2 text-white text-sm font-medium whitespace-nowrap"
               >
                 Get a quote
               </a>
@@ -319,7 +319,7 @@ export default function Hero() {
             <a
               href={whatsappLink()}
               {...external}
-              className="liquid-glass rounded-full px-5 py-2 text-white text-sm font-medium"
+              className="liquid-glass rounded-2xl px-5 py-2 text-white text-sm font-medium"
             >
               Get a quote
             </a>
@@ -361,13 +361,13 @@ export default function Hero() {
             <a
               href={whatsappLink()}
               {...external}
-              className="px-5 sm:px-6 py-2.5 sm:py-3 bg-white text-page text-sm font-semibold rounded-full hover:bg-white/90 transition-colors"
+              className="px-5 sm:px-6 py-2.5 sm:py-3 bg-white text-page text-sm font-semibold rounded-2xl hover:bg-white/90 transition-colors"
             >
               Get a quote on WhatsApp
             </a>
             <a
               href="#range"
-              className="px-5 sm:px-6 py-2.5 sm:py-3 liquid-glass rounded-full text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+              className="px-5 sm:px-6 py-2.5 sm:py-3 liquid-glass rounded-2xl text-white text-sm font-semibold hover:bg-white/10 transition-colors"
             >
               See the range
             </a>
