@@ -100,7 +100,7 @@ export default function ModelViewer({ modelId, product, variants = [], photo, al
     scene.add(floor)
 
     const state = { renderer, scene, camera, controls, key, rim, fill, floor, model: null, fan: null, spinFan: false, frame: 0, visible: true }
-    state.fitPadding = preview ? 1.38 : 1.16
+    state.fitPadding = 1.16
     stageRef.current = state
 
     const resize = () => {
