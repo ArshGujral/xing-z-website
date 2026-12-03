@@ -7,7 +7,6 @@ import { brand, contact, external, nav, whatsappLink } from '../content/site.js'
 import { useTheme } from '../theme.jsx'
 import { rangeMenu, useRanges } from '../ranges.js'
 import { gsap, useGSAP, CustomEase } from '../gsap.js'
-import HeroFacts from './HeroFacts.jsx'
 
 const tel = `tel:${contact.phone.replace(/\s/g, '')}`
 
@@ -529,7 +528,6 @@ export default function Hero() {
             </a>
           </div>
 
-          <HeroFacts />
         </div>
       </section>
     </>

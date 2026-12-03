@@ -17,8 +17,8 @@ const POSES = [
   { x: 2.4, s: 0.48, blur: 13, o: 0 },
 ]
 // Products shown at their real sizes relative to each other (height in the slot): the 996 exhaust and H frame are the
-// biggest, Capcan the smallest.
-const SIZE = { 'h-frame': 1, exhaust: 1, kit: 0.92, 110: 0.84, blower: 0.84, 'high-speed': 0.72, pump: 0.6, capcan: 0.52 }
+// biggest, Capcan the size of High-Speed, the pump smaller (its photo is wide, so it needs a lower height to read smaller).
+const SIZE = { 'h-frame': 1, exhaust: 1, kit: 0.92, 110: 0.84, blower: 0.84, 'high-speed': 0.72, capcan: 0.72, pump: 0.48 }
 const arrow = 'liquid-glass w-11 h-11 rounded-2xl flex items-center justify-center text-white hover:text-accent-hi transition-colors'
 
 const configureHref = (category) =>
