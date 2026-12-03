@@ -14,7 +14,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="liquid-glass w-9 h-9 flex-none rounded-full flex items-center justify-center text-white hover:bg-white/10 transition-colors"
+      className="liquid-glass w-10 h-10 flex-none rounded-[14px] flex items-center justify-center text-white hover:bg-white/10 transition-colors"
     >
       <Sun className={icon(toLight)} />
       <Moon className={icon(!toLight)} />

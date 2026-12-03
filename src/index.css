@@ -38,7 +38,8 @@ html[data-theme='light'] {
   --page-3: 222 240 237;
   --panel: 254 255 255;
   --accent: 26 122 107;
-  --accent-soft: 34 151 132;
+  /* As dark as --accent: the lighter teal read below 4.5:1 as small text on the mint page. */
+  --accent-soft: 26 122 107;
   --accent-hi: 20 95 83;
 
   --glass-fill: rgba(255, 255, 255, 0.4);
@@ -220,6 +221,14 @@ html[data-theme='light'] .glass-thumb {
   html { scroll-behavior: auto; }
   .animate-float-3d, .animate-speed-dash, .animate-blade { animation: none; }
 }
+
+/* Light mode: the faint text shades (/40 to /60) fall just under 4.5:1 on the mint grounds, so they read at 70%.
+   :where keeps this at one class's weight, so hover:text-white still wins. Dark mode already passes. */
+:where(html[data-theme='light']) .text-white\/40,
+:where(html[data-theme='light']) .text-white\/45,
+:where(html[data-theme='light']) .text-white\/50,
+:where(html[data-theme='light']) .text-white\/55,
+:where(html[data-theme='light']) .text-white\/60 { color: rgb(var(--fg) / 0.7); }
 
 /* One button system: a solid primary and a glass secondary, same shape, size and label everywhere. */
 @layer components {
