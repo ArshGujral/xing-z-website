@@ -19,7 +19,7 @@ import {
 } from '../admin/github.js'
 
 const field =
-  'w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-white text-sm placeholder:text-white/35 focus:border-[#229784]/70'
+  'w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-3 sm:py-2.5 text-white text-sm placeholder:text-white/35 focus:border-[#229784]/70'
 const label = 'block text-white/70 text-xs font-medium mb-1.5'
 const primary = 'px-5 py-2.5 rounded-2xl bg-white text-page text-sm font-semibold hover:bg-white/90 transition-colors disabled:opacity-50'
 const quiet = 'px-4 py-2.5 rounded-2xl bg-white/[0.06] text-white text-sm font-medium hover:bg-white/[0.12] transition-colors'
@@ -73,7 +73,7 @@ function SignIn({ onSignedIn }) {
             required
           />
         </div>
-        <label className="flex items-center gap-2 text-white/75 text-sm">
+        <label className="flex items-center gap-2 min-h-[44px] sm:min-h-0 text-white/75 text-sm">
           <input type="checkbox" checked={persist} onChange={(e) => setPersist(e.target.checked)} className="accent-[#229784]" />
           Keep me signed in on this device
         </label>
@@ -84,7 +84,7 @@ function SignIn({ onSignedIn }) {
       </form>
 
       <details className="mt-6 text-white/70 text-sm leading-relaxed">
-        <summary className="cursor-pointer text-white">How to get a token (once)</summary>
+        <summary className="cursor-pointer text-white py-3 -my-3 sm:py-0 sm:my-0">How to get a token (once)</summary>
         <ol className="mt-3 list-decimal pl-5 space-y-1.5">
           <li>
             Open{' '}
