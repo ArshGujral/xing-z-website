@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ChevronDown, Menu, Phone, X } from 'lucide-react'
+import { Box, Boxes, ChevronDown, Cog, Handshake, Menu, MessageCircle, Phone, ShieldCheck, X } from 'lucide-react'
 import { NeuralNoise } from './ui/neural-noise.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
 import AluRatesLink from './AluRatesLink.jsx'
@@ -170,8 +170,49 @@ function useAnchorScroll(barRef) {
   }, [barRef])
 }
 
-function NavItem({ item, isOpen, onOpen, onClose }) {
+// One icon per nav segment, keyed by the section it links to.
+const NAV_ICONS = {
+  '#range': Boxes,
+  '#configurator': Box,
+  '#why': ShieldCheck,
+  '#inside': Cog,
+  '#dealers': Handshake,
+  '#contact': MessageCircle,
+}
+
+// The nav link whose section sits under the middle of the screen; none while the hero fills it.
+function useActiveSection(hrefs) {
+  const [active, setActive] = useState(null)
+  const key = hrefs.join(' ')
+
+  useEffect(() => {
+    const sections = key
+      .split(' ')
+      .map((href) => document.getElementById(href.slice(1)))
+      .filter(Boolean)
+    const seen = new Set()
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) seen.add(entry.target)
+          else seen.delete(entry.target)
+        }
+        // The last one in page order wins, so a short section isn't skipped by a tall one above it.
+        const current = sections.filter((s) => seen.has(s)).at(-1)
+        setActive(current ? `#${current.id}` : null)
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    )
+    sections.forEach((s) => observer.observe(s))
+    return () => observer.disconnect()
+  }, [key])
+
+  return active
+}
+
+function NavItem({ item, isOpen, isActive, onOpen, onClose }) {
   const hasDropdown = Boolean(item.items)
+  const Icon = NAV_ICONS[item.href]
 
   return (
     <div
@@ -181,8 +222,11 @@ function NavItem({ item, isOpen, onOpen, onClose }) {
     >
       <a
         href={item.href}
-        className="flex items-center gap-1 py-2 text-white/90 hover:text-white text-sm font-medium whitespace-nowrap transition-colors"
+        data-active={isActive}
+        aria-current={isActive ? 'location' : undefined}
+        className="metal-seg flex items-center gap-1.5 h-8 px-2.5 2xl:px-3 rounded-[10px] text-[0.7rem] font-semibold uppercase tracking-[0.1em] 2xl:tracking-[0.12em] whitespace-nowrap"
       >
+        {Icon && <Icon className="hidden 2xl:block w-3.5 h-3.5" aria-hidden="true" />}
         {item.label}
         {hasDropdown && (
           <ChevronDown
@@ -217,6 +261,7 @@ export default function Hero() {
   // The Range menu lists whatever ranges the catalogue holds.
   const ranges = useRanges()
   const menu = nav.map((item) => (item.href === '#range' ? { ...item, items: rangeMenu(ranges) } : item))
+  const activeHref = useActiveSection(nav.map((item) => item.href))
 
   const logoRef = useRef(null)
   const heroSlotRef = useRef(null)
@@ -239,24 +284,25 @@ export default function Hero() {
           <div className="relative flex items-center justify-between gap-6 h-14 sm:h-16 px-4 sm:px-5 md:px-8 lg:px-10">
             <span ref={navSlotRef} aria-hidden="true" className="h-9 sm:h-10 aspect-[873/357] shrink-0" />
 
-            <div className="hidden lg:flex items-center gap-6 xl:gap-8">
+            <div className="metal-rail hidden xl:flex items-center gap-0.5 p-1 rounded-[14px]">
               {menu.map((item) => (
                 <NavItem
                   key={item.label}
                   item={item}
                   isOpen={openDropdown === item.label}
+                  isActive={activeHref === item.href}
                   onOpen={setOpenDropdown}
                   onClose={() => setOpenDropdown(null)}
                 />
               ))}
             </div>
 
-            <div className="hidden lg:flex items-center gap-5">
+            <div className="hidden xl:flex items-center gap-4">
               <AluRatesLink />
               <ThemeToggle />
               <a
                 href={tel}
-                className="hidden xl:inline-flex items-center gap-1.5 text-white/90 hover:text-white text-sm font-medium whitespace-nowrap transition-colors"
+                className="hidden min-[1700px]:inline-flex items-center gap-1.5 text-white/90 hover:text-white text-sm font-medium whitespace-nowrap transition-colors"
               >
                 <Phone className="w-3.5 h-3.5" />
                 {contact.phone}
@@ -264,13 +310,14 @@ export default function Hero() {
               <a
                 href={whatsappLink()}
                 {...external}
-                className="liquid-glass rounded-2xl px-5 py-2 text-white text-sm font-medium whitespace-nowrap"
+                className="metal-btn inline-flex items-center gap-2 h-10 rounded-[14px] px-4 text-[0.7rem] font-semibold uppercase tracking-[0.12em] whitespace-nowrap"
               >
+                <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                 Get a quote
               </a>
             </div>
 
-            <div className="lg:hidden flex items-center gap-2 sm:gap-3">
+            <div className="xl:hidden flex items-center gap-2 sm:gap-3">
               <AluRatesLink />
               <ThemeToggle />
               <button
@@ -306,7 +353,7 @@ export default function Hero() {
 
         {/* Mobile menu */}
         <div
-          className={`lg:hidden absolute left-3 right-3 sm:left-4 sm:right-4 top-full mt-2 z-10 max-h-[calc(100svh-6rem-env(safe-area-inset-top))] overflow-y-auto bg-panel/95 backdrop-blur-xl rounded-2xl p-6 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          className={`xl:hidden absolute left-3 right-3 sm:left-4 sm:right-4 top-full mt-2 z-10 max-h-[calc(100svh-6rem-env(safe-area-inset-top))] overflow-y-auto bg-panel/95 backdrop-blur-xl rounded-2xl p-6 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             mobileOpen
               ? 'opacity-100 translate-y-0 pointer-events-auto'
               : 'opacity-0 -translate-y-4 pointer-events-none'
