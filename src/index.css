@@ -153,6 +153,33 @@ html { scroll-behavior: smooth; }
 .metal-seg:hover { color: #fff; }
 .metal-seg[data-active='true'] { color: #fff; }
 
+/* The range names' notched tab bar (useNotchBar): a solid bar whose dip carries a floating pill with the chosen name.
+   The name lifts up into the pill with a little bounce and drops back into the bar when another is chosen. */
+.notch-bar path { fill: rgb(var(--panel)); }
+.notch-bar { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35)); }
+.notch-pill {
+  background: rgb(var(--panel));
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform-origin: center;
+  will-change: transform, width;
+}
+.notch-item {
+  color: rgba(225, 232, 230, 0.66);
+  transition: transform 0.3s ease-in, color 0.25s ease;
+}
+.notch-item:hover { color: #fff; }
+.notch-item[data-active='true'] {
+  color: rgb(var(--accent-hi));
+  transform: translateY(-28px);
+  transition: transform 0.55s cubic-bezier(0.34, 1.7, 0.64, 1) 0.08s, color 0.25s ease;
+}
+html[data-theme='light'] .notch-bar { filter: drop-shadow(0 6px 14px rgba(20, 60, 52, 0.14)); }
+html[data-theme='light'] .notch-pill { box-shadow: 0 6px 16px rgba(20, 60, 52, 0.18), inset 0 1px 0 #fff; }
+html[data-theme='light'] .notch-item { color: rgba(20, 38, 35, 0.62); }
+html[data-theme='light'] .notch-item:hover { color: #0f1d1b; }
+html[data-theme='light'] .notch-item[data-active='true'] { color: rgb(var(--accent)); }
+@media (prefers-reduced-motion: reduce) { .notch-item, .notch-item[data-active='true'] { transition: color 0.25s ease; } }
+
 /* The glass lens that slides under the current segment (Hero's useGlassThumb moves it with GSAP).
    Frosted, with a bright upper rim and a faint lower one, like a drop of glass sitting on the rail. */
 .glass-thumb {

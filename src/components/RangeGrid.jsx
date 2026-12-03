@@ -4,7 +4,7 @@ import Motor from './Motor.jsx'
 import SectionHeading, { container } from './SectionHeading.jsx'
 import { asset, external, pages, whatsappLink } from '../content/site.js'
 import { countWord, useRanges } from '../ranges.js'
-import { useGlassThumb } from '../useGlassThumb.js'
+import { useNotchBar } from '../useNotchBar.js'
 
 // The ranges stand in a row in depth, after motion.dev's FX fallback example: the product nearest the centre sharp,
 // the others smaller and out of focus behind it. The row is tied to the page scroll: the section holds still while
@@ -63,7 +63,6 @@ export default function RangeGrid() {
   const stageRef = useRef(null)
   const trackRef = useRef(null)
   const namesRef = useRef(null)
-  const thumbRef = useRef(null)
   // pos: the row's place in ranges (fractional while moving), following the page scroll.
   const m = useRef({ pos: 0, aim: null, at: 0, n })
   m.current.n = n
@@ -216,8 +215,8 @@ export default function RangeGrid() {
     }
   }, [])
 
-  // The header's glass lens glides along the names to the range in focus.
-  useGlassThumb(namesRef, thumbRef, at)
+  // The names sit in a notched tab bar: the dip flows to the range in focus and its name lifts into the pill.
+  useNotchBar(namesRef, at)
 
   // On phones the names sit in one sideways row: keep the current one in view (the row only, never the page).
   useEffect(() => {
@@ -331,13 +330,17 @@ export default function RangeGrid() {
               </div>
             </div>
 
-            {/* Every range by name on the header's metal rail; the glass lens slides to the one in focus */}
-            <div className="mt-5 sm:mt-6 flex justify-center">
+            {/* Every range by name in a notched tab bar (useNotchBar): the bar dips under the one in focus and its name
+                lifts into a floating pill in the dip. The top padding leaves room for the pill above the bar. */}
+            <div className="mt-3 sm:mt-4 flex justify-center">
               <div
                 ref={namesRef}
-                className="metal-rail relative flex max-w-full gap-0.5 p-1 rounded-[14px] overflow-x-auto [scrollbar-width:none]"
+                className="relative flex max-w-full px-8 pt-[26px] pb-[10px] overflow-x-auto [scrollbar-width:none]"
               >
-                <span ref={thumbRef} aria-hidden="true" className="glass-thumb absolute left-0 top-1 bottom-1 rounded-[10px] pointer-events-none" />
+                <svg data-notch-bar aria-hidden="true" className="notch-bar absolute left-0 top-0 pointer-events-none overflow-visible">
+                  <path />
+                </svg>
+                <span data-notch-pill aria-hidden="true" className="notch-pill absolute left-0 top-[2px] h-9 rounded-full pointer-events-none" />
                 {ranges.map((category, i) => (
                   <button
                     key={category.slug}
@@ -346,7 +349,7 @@ export default function RangeGrid() {
                     data-active={i === at}
                     onClick={() => go(i)}
                     aria-pressed={i === at}
-                    className="metal-seg relative z-[1] flex-none h-11 sm:h-8 px-3 rounded-[10px] text-[0.7rem] font-semibold uppercase tracking-[0.12em] whitespace-nowrap"
+                    className="notch-item relative z-[1] flex-none h-11 px-[10px] rounded-full text-[0.7rem] font-semibold uppercase tracking-[0.1em] whitespace-nowrap"
                   >
                     {category.name}
                   </button>
