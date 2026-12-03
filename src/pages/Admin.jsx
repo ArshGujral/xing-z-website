@@ -19,7 +19,7 @@ import {
 } from '../admin/github.js'
 
 const field =
-  'w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-white text-sm placeholder:text-white/35 focus:outline-none focus:border-[#229784]/70'
+  'w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-white text-sm placeholder:text-white/35 focus:border-[#229784]/70'
 const label = 'block text-white/70 text-xs font-medium mb-1.5'
 const primary = 'px-5 py-2.5 rounded-2xl bg-white text-page text-sm font-semibold hover:bg-white/90 transition-colors disabled:opacity-50'
 const quiet = 'px-4 py-2.5 rounded-2xl bg-white/[0.06] text-white text-sm font-medium hover:bg-white/[0.12] transition-colors'

@@ -28,7 +28,7 @@ function Chip({ selected, dim, onClick, children, title }) {
         selected
           ? 'bg-white text-page'
           : dim
-            ? 'bg-white/[0.03] text-white/45 hover:text-white/80 hover:bg-white/[0.07]'
+            ? 'bg-white/[0.03] text-white/60 hover:text-white/80 hover:bg-white/[0.07]'
             : 'bg-white/[0.06] text-white/85 hover:bg-white/[0.12] hover:text-white'
       }`}
     >
@@ -250,7 +250,7 @@ export default function Configurator() {
                         {copied ? 'Copied' : 'Copy code'}
                       </button>
                     </div>
-                    <p className="mt-3 text-white/45 text-xs leading-relaxed">{product.description}</p>
+                    <p className="mt-3 text-white/60 text-xs leading-relaxed">{product.description}</p>
                     <a
                       href={whatsappLink(quoteMessage(product, variants))}
                       {...external}
@@ -258,7 +258,7 @@ export default function Configurator() {
                     >
                       Get a quote on WhatsApp
                     </a>
-                    <p className="mt-3 text-center text-white/45 text-xs">Prices are shared on WhatsApp, for dealers and OEMs.</p>
+                    <p className="mt-3 text-center text-white/60 text-xs">Prices are shared on WhatsApp, for dealers and OEMs.</p>
                   </div>
                 </div>
               </div>
@@ -297,11 +297,11 @@ export default function Configurator() {
       </main>
 
       <footer className="border-t border-white/10 bg-page-3">
-        <div className={`${container} py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-white/50`}>
+        <div className={`${container} pt-8 pb-24 sm:pb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-white/60`}>
           <span>
             © {new Date().getFullYear()} {brand.name} · {contact.address.join(', ')} · GSTIN {contact.gstin}
           </span>
-          <a href={`tel:${contact.phone.replace(/\s/g, '')}`} className="hover:text-white transition-colors">
+          <a href={`tel:${contact.phone.replace(/\s/g, '')}`} className="py-3 -my-3 sm:py-0 sm:my-0 hover:text-white transition-colors">
             {contact.phone}
           </a>
         </div>

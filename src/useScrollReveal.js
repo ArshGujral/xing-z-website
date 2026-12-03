@@ -46,7 +46,17 @@ export function useScrollReveal(scope) {
           }
         })
         resize.observe(scope.current)
+        // Keyboard focus can land in a section before it scrolls into view: show it at once, never focus something hidden.
+        const onFocus = (e) => {
+          const el = e.target.closest?.('.reveal-pending')
+          if (el) {
+            el.classList.remove('reveal-pending')
+            gsap.set(el.dataset.reveal === 'stagger' ? el.children : el, { clearProps: 'opacity,visibility,transform' })
+          }
+        }
+        scope.current.addEventListener('focusin', onFocus)
         return () => {
+          scope.current?.removeEventListener('focusin', onFocus)
           resize.disconnect()
           targets.forEach((el) => el.classList.remove('reveal-pending'))
         }
