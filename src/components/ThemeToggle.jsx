@@ -1,9 +1,11 @@
 import { Moon, Sun } from 'lucide-react'
 import { useTheme } from '../theme.jsx'
+import { useGlass } from '../liquidGlass.jsx'
 
 // Switches between the dark and light themes; shows the theme it switches to.
 export default function ThemeToggle() {
   const { theme, toggle } = useTheme()
+  const glass = useGlass({ bezel: 12, bend: 9 })
   const toLight = theme !== 'light'
   const label = toLight ? 'Switch to light mode' : 'Switch to dark mode'
   const icon = (shown) =>
@@ -11,10 +13,11 @@ export default function ThemeToggle() {
 
   return (
     <button
+      ref={glass}
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="liquid-glass w-10 h-10 flex-none rounded-[14px] flex items-center justify-center text-white hover:bg-white/10 transition-colors"
+      className="lg lg-btn relative w-11 h-11 flex-none flex items-center justify-center text-white"
     >
       <Sun className={icon(toLight)} />
       <Moon className={icon(!toLight)} />

@@ -5,12 +5,14 @@ import SectionHeading, { container } from './SectionHeading.jsx'
 import { asset, external, pages, whatsappLink } from '../content/site.js'
 import { countWord, useRanges } from '../ranges.js'
 import { useGlassThumb } from '../useGlassThumb.js'
+import { useLiquidGlass } from '../liquidGlass.jsx'
 
 // The ranges stand in a row in depth, after motion.dev's FX fallback example: the product nearest the centre sharp,
 // the others smaller and out of focus behind it. The row is tied to the page scroll: the section holds still while
 // scrolling walks through every range (each rests a moment in focus), then the page carries on down.
 // Dragging, arrows, names and #slug links move the page to the matching place, so the two never disagree.
-const CARD = 'min(21rem,64vw,32svh)'
+// The last term keeps the pinned panel clear of the phone tab bar on short screens.
+const CARD = 'min(21rem,64vw,32svh,calc(100svh - 27rem))'
 const STEP = 55 // page scroll per range, in svh
 const HOLD = 0.22 // share of each step at either end where a range rests in focus
 // Where a product sits at 0, 1, 2 and 3 places from the centre: offset (in slot widths), scale, blur (px), opacity
@@ -218,6 +220,7 @@ export default function RangeGrid() {
 
   // The header's glass lens glides along the names to the range in focus.
   useGlassThumb(namesRef, thumbRef, at)
+  useLiquidGlass(namesRef, { bezel: 14, bend: 12 })
 
   // On phones the names sit in one sideways row: keep the current one in view (the row only, never the page).
   useEffect(() => {
@@ -258,7 +261,7 @@ export default function RangeGrid() {
 
       {/* A tall track: while it passes, the carousel below it stays on screen and the scroll walks the ranges */}
       <div ref={trackRef} className="relative" style={{ height: `calc(100svh + ${(n - 1) * STEP}svh)` }}>
-        <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col justify-center pt-[calc(4.5rem+env(safe-area-inset-top))] pb-4">
+        <div className="sticky top-0 h-[100svh] overflow-hidden flex flex-col justify-center max-xl:pb-[calc(4.5rem+env(safe-area-inset-bottom))] pt-[calc(4.5rem+env(safe-area-inset-top))] pb-4">
           {/* min-w-0: the one-row name list on phones must scroll inside, not widen the column */}
           <div className={`${container} w-full min-w-0`}>
             <div
@@ -323,7 +326,7 @@ export default function RangeGrid() {
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
                 {href && (
-                  <a href={href} className="btn btn-glass liquid-glass">
+                  <a href={href} className="btn btn-glass liquid-glass max-xl:[@media(max-height:760px)]:hidden">
                     <Box className="w-4 h-4" />
                     Configure in 3D
                   </a>
@@ -331,13 +334,13 @@ export default function RangeGrid() {
               </div>
             </div>
 
-            {/* Every range by name on the header's metal rail; the glass lens slides to the one in focus */}
+            {/* Every range by name on a Liquid Glass bar like the header's; the lens slides to the one in focus */}
             <div className="mt-5 sm:mt-6 flex justify-center">
               <div
                 ref={namesRef}
-                className="metal-rail relative flex max-w-full gap-0.5 p-1 rounded-[14px] overflow-x-auto [scrollbar-width:none]"
+                className="lg relative flex max-w-full gap-0.5 p-1.5 overflow-x-auto [scrollbar-width:none]"
               >
-                <span ref={thumbRef} aria-hidden="true" className="glass-thumb absolute left-0 top-1 bottom-1 rounded-[10px] pointer-events-none" />
+                <span ref={thumbRef} aria-hidden="true" className="glass-thumb absolute left-0 top-1.5 bottom-1.5 pointer-events-none" />
                 {ranges.map((category, i) => (
                   <button
                     key={category.slug}
@@ -346,7 +349,7 @@ export default function RangeGrid() {
                     data-active={i === at}
                     onClick={() => go(i)}
                     aria-pressed={i === at}
-                    className="metal-seg relative z-[1] flex-none h-11 sm:h-8 px-3 rounded-[10px] text-[0.7rem] font-semibold uppercase tracking-[0.12em] whitespace-nowrap"
+                    className="metal-seg relative z-[1] flex-none h-11 sm:h-9 px-3 rounded-full text-[0.7rem] font-semibold uppercase tracking-[0.1em] whitespace-nowrap"
                   >
                     {category.name}
                   </button>

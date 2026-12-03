@@ -1,15 +1,14 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Box, Boxes, ChevronDown, Cog, Handshake, Menu, MessageCircle, Phone, ShieldCheck, X } from 'lucide-react'
+import { Box, Boxes, ChevronDown, Cog, Handshake, MessageCircle, Phone, ShieldCheck } from 'lucide-react'
 import { NeuralNoise } from './ui/neural-noise.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
 import AluRatesLink from './AluRatesLink.jsx'
-import { brand, contact, external, nav, whatsappLink } from '../content/site.js'
+import { brand, external, nav, whatsappLink } from '../content/site.js'
 import { useTheme } from '../theme.jsx'
 import { rangeMenu, useRanges } from '../ranges.js'
 import { gsap, useGSAP } from '../gsap.js'
 import { useGlassThumb } from '../useGlassThumb.js'
-
-const tel = `tel:${contact.phone.replace(/\s/g, '')}`
+import { GlassLayer, useGlass } from '../liquidGlass.jsx'
 
 // Intrinsic size of brand.logoSrc, so its box is reserved before the image loads.
 const LOGO = { width: 873, height: 357 }
@@ -178,7 +177,7 @@ const NAV_ICONS = {
   '#why': ShieldCheck,
   '#inside': Cog,
   '#dealers': Handshake,
-  '#contact': MessageCircle,
+  '#contact': Phone,
 }
 
 // The nav link whose section sits under the middle of the screen; none while the hero fills it.
@@ -263,12 +262,12 @@ function NavItem({ item, isOpen, isActive, onOpen, onClose, onPick }) {
       </a>
 
       {hasDropdown && isOpen && (
-        <div className="liquid-glass !absolute !bg-page/60 top-full left-0 z-50 rounded-xl py-3 px-2 min-w-[220px] shadow-xl animate-dropdown">
+        <div className="lg lg-menu !absolute top-full left-0 z-50 !rounded-[22px] py-3 px-2 min-w-[220px] animate-dropdown">
           {item.items.map((sub) => (
             <a
               key={sub.label}
               href={sub.href}
-              className="block px-3 py-2 text-white/80 hover:text-white text-sm rounded-lg hover:bg-white/5 transition-colors"
+              className="block px-3 py-2 text-white/80 hover:text-white text-sm rounded-full hover:bg-white/10 transition-colors"
             >
               {sub.label}
             </a>
@@ -281,8 +280,6 @@ function NavItem({ item, isOpen, isActive, onOpen, onClose, onPick }) {
 
 export default function Hero() {
   const [openDropdown, setOpenDropdown] = useState(null)
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const closeMobile = () => setMobileOpen(false)
   const { theme } = useTheme()
   const logoSrc = theme === 'light' ? brand.logoOnLight : brand.logoSrc
   // The Range menu lists whatever ranges the catalogue holds.
@@ -292,6 +289,10 @@ export default function Hero() {
   const railRef = useRef(null)
   const thumbRef = useRef(null)
   useGlassThumb(railRef, thumbRef, activeHref)
+  const tabRef = useRef(null)
+  const tabThumbRef = useRef(null)
+  const waRef = useGlass({ bezel: 12, bend: 10 })
+  useGlassThumb(tabRef, tabThumbRef, activeHref)
 
   const logoRef = useRef(null)
   const heroSlotRef = useRef(null)
@@ -305,71 +306,43 @@ export default function Hero() {
   return (
     <>
       {/* Held off the top edge (and below the iPhone status bar) instead of padded down from it: Safari paints
-          the status bar area solid when a fixed element touches the top, and this way the page shows through. */}
-      <header className="fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-50 px-3 sm:px-4">
-        <nav ref={barRef} className="relative">
-          {/* The glass sits behind the bar's contents rather than around them, so dropdowns aren't clipped by it. */}
-          <div aria-hidden="true" data-solid={docked} className="nav-glass liquid-glass !absolute inset-0 rounded-2xl" />
+          the status bar area solid when a fixed element touches the top, and this way the page shows through.
+          The bar is a row of floating Liquid Glass capsules, as on iOS: the logo, the sections, the actions. */}
+      <header className="fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-50 px-3 sm:px-4 pointer-events-none">
+        <nav ref={barRef} aria-label="Main" className="relative flex items-center justify-between gap-3 h-14 sm:h-16">
+          {/* The logo's capsule fills in once the logo has flown up into it. */}
+          <div className="relative h-full flex items-center px-4 sm:px-5 pointer-events-auto">
+            <GlassLayer data-shown={docked} className="rounded-full transition-opacity duration-500 data-[shown=false]:opacity-0" />
+            <span ref={navSlotRef} aria-hidden="true" className="relative h-9 sm:h-10 aspect-[873/357] shrink-0" />
+          </div>
 
-          <div className="relative flex items-center justify-between gap-3 min-[375px]:gap-6 h-14 sm:h-16 px-4 sm:px-5 md:px-8 lg:px-10">
-            <span ref={navSlotRef} aria-hidden="true" className="h-9 sm:h-10 aspect-[873/357] shrink-0" />
+          <div ref={railRef} className="relative hidden xl:flex items-center gap-0.5 p-1.5 rounded-full pointer-events-auto">
+            <GlassLayer className="rounded-full" />
+            <span ref={thumbRef} aria-hidden="true" className="glass-thumb absolute left-0 top-1.5 bottom-1.5 pointer-events-none" />
+            {menu.map((item) => (
+              <NavItem
+                key={item.label}
+                item={item}
+                isOpen={openDropdown === item.label}
+                isActive={activeHref === item.href}
+                onOpen={setOpenDropdown}
+                onClose={() => setOpenDropdown(null)}
+                onPick={pinActive}
+              />
+            ))}
+          </div>
 
-            <div ref={railRef} className="metal-rail relative hidden xl:flex items-center gap-0.5 p-1 rounded-[14px]">
-              <span ref={thumbRef} aria-hidden="true" className="glass-thumb absolute left-0 top-1 h-8 rounded-[10px] pointer-events-none" />
-              {menu.map((item) => (
-                <NavItem
-                  key={item.label}
-                  item={item}
-                  isOpen={openDropdown === item.label}
-                  isActive={activeHref === item.href}
-                  onOpen={setOpenDropdown}
-                  onClose={() => setOpenDropdown(null)}
-                  onPick={pinActive}
-                />
-              ))}
-            </div>
-
-            <div className="hidden xl:flex items-center gap-4">
-              <AluRatesLink />
-              <ThemeToggle />
-              <a
-                href={tel}
-                className="hidden min-[1700px]:inline-flex items-center gap-1.5 text-white/90 hover:text-white text-sm font-medium whitespace-nowrap transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5" />
-                {contact.phone}
-              </a>
-              <a
-                href={whatsappLink()}
-                {...external}
-                className="metal-btn inline-flex items-center gap-2 h-10 rounded-[14px] px-4 text-[0.7rem] font-semibold uppercase tracking-[0.12em] whitespace-nowrap"
-              >
-                <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                Get a quote
-              </a>
-            </div>
-
-            <div className="xl:hidden flex items-center gap-2 sm:gap-3">
-              <AluRatesLink />
-              <ThemeToggle />
-              <button
-                className="relative w-9 h-9 flex items-center justify-center text-white"
-                onClick={() => setMobileOpen((open) => !open)}
-                aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-                aria-expanded={mobileOpen}
-              >
-                <Menu
-                  className={`absolute w-6 h-6 transition-all duration-300 ${
-                    mobileOpen ? 'rotate-90 scale-50 opacity-0' : 'rotate-0 scale-100 opacity-100'
-                  }`}
-                />
-                <X
-                  className={`absolute w-6 h-6 transition-all duration-300 ${
-                    mobileOpen ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-50 opacity-0'
-                  }`}
-                />
-              </button>
-            </div>
+          <div className="flex items-center gap-2 pointer-events-auto">
+            <AluRatesLink />
+            <ThemeToggle />
+            <a
+              href={whatsappLink()}
+              {...external}
+              className="metal-btn hidden xl:inline-flex items-center gap-2 h-11 rounded-full px-5 text-[0.7rem] font-semibold uppercase tracking-[0.12em] whitespace-nowrap"
+            >
+              <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+              Get a quote
+            </a>
           </div>
         </nav>
 
@@ -378,61 +351,50 @@ export default function Hero() {
           ref={logoRef}
           href="#top"
           aria-label={`${brand.name} home`}
-          className="absolute left-0 top-0 block origin-top-left opacity-0 transition-opacity duration-700 motion-reduce:transition-none"
+          className="absolute left-0 top-0 block origin-top-left opacity-0 transition-opacity duration-700 motion-reduce:transition-none pointer-events-auto"
         >
           <img src={logoSrc} alt={brand.name} {...LOGO} draggable="false" className="block w-full h-auto" />
         </a>
-
-        {/* Mobile menu */}
-        <div
-          className={`xl:hidden absolute left-3 right-3 sm:left-4 sm:right-4 top-full mt-2 z-10 max-h-[calc(100svh-6rem-env(safe-area-inset-top))] overflow-y-auto bg-panel/95 backdrop-blur-xl rounded-2xl p-6 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            mobileOpen
-              ? 'opacity-100 translate-y-0 pointer-events-auto'
-              : 'opacity-0 -translate-y-4 pointer-events-none'
-          }`}
-        >
-          <div className="flex flex-col gap-4">
-            {menu.map((item) => (
-              <div key={item.label}>
-                <a href={item.href} onClick={closeMobile} className="block text-white text-base font-medium">
-                  {item.label}
-                </a>
-                {item.items && (
-                  <div className="mt-2 pl-4 grid grid-cols-2 gap-x-4 gap-y-2">
-                    {item.items.map((sub) => (
-                      <a
-                        key={sub.label}
-                        href={sub.href}
-                        onClick={closeMobile}
-                        className="text-white/70 hover:text-white text-sm transition-colors"
-                      >
-                        {sub.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 pt-6 border-t border-white/10 flex items-center justify-between gap-4">
-            <a
-              href={tel}
-              className="inline-flex items-center gap-1.5 text-white/90 hover:text-white text-sm font-medium transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5" />
-              Call us
-            </a>
-            <a
-              href={whatsappLink()}
-              {...external}
-              className="liquid-glass rounded-2xl px-5 py-2 text-white text-sm font-medium"
-            >
-              Get a quote
-            </a>
-          </div>
-        </div>
       </header>
+
+      {/* Below the desktop layout the sections move to an iOS tab bar at the bottom, in reach of a thumb, with
+          WhatsApp as its own round button beside it. */}
+      <nav
+        aria-label="Sections"
+        className="xl:hidden fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex justify-center items-center gap-2 px-3 pointer-events-none"
+      >
+        <div ref={tabRef} className="relative flex items-center p-1.5 rounded-full min-w-0 pointer-events-auto">
+          <GlassLayer className="rounded-full" bezel={14} bend={14} />
+          <span ref={tabThumbRef} aria-hidden="true" className="glass-thumb absolute left-0 top-1.5 bottom-1.5 pointer-events-none" />
+          {menu.map((item) => {
+            const Icon = NAV_ICONS[item.href]
+            const isActive = activeHref === item.href
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                data-active={isActive}
+                aria-current={isActive ? 'location' : undefined}
+                aria-label={item.label}
+                title={item.label}
+                onClick={() => pinActive(item.href)}
+                className="metal-seg relative z-[1] flex items-center justify-center h-11 w-[clamp(2.4rem,11.5vw,3.5rem)] rounded-full"
+              >
+                <Icon className="w-[22px] h-[22px]" strokeWidth={1.9} aria-hidden="true" />
+              </a>
+            )
+          })}
+        </div>
+        <a
+          ref={waRef}
+          href={whatsappLink()}
+          {...external}
+          aria-label="Chat with Xing-Z on WhatsApp"
+          className="lg lg-whatsapp flex-none w-14 h-14 flex items-center justify-center pointer-events-auto"
+        >
+          <MessageCircle className="w-6 h-6" strokeWidth={2} aria-hidden="true" />
+        </a>
+      </nav>
 
       <section id="top" className="relative h-svh min-h-[580px] w-full overflow-hidden">
         <div className="absolute inset-0 bg-stage" />

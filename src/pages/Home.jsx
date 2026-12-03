@@ -28,7 +28,7 @@ export default function Home() {
         <FinalCta />
       </main>
       <Footer />
-      <WhatsAppFab />
+      <WhatsAppFab className="max-xl:hidden" />
     </>
   )
 }
