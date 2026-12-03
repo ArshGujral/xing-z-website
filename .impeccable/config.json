@@ -8,6 +8,18 @@
         "value": "lato",
         "createdAt": "2026-10-27T10:58:51.832Z",
         "reason": "user confirmed: Google Fonts import for the Lato tagline the user asked for"
+      },
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "createdAt": "2026-12-03T08:43:38.448Z",
+        "reason": "DESIGN.md names Helvetica Now Text as the house typeface; Roboto is only a system fallback in src/index.css (since 53383a6, 2026-10-26)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "helvetica",
+        "createdAt": "2026-12-03T08:48:33.768Z",
+        "reason": "DESIGN.md names Helvetica Now Text as the house typeface (src/index.css since 53383a6, 2026-10-26)"
       }
     ]
   }
