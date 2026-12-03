@@ -18,7 +18,8 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <main ref={mainRef}>
+      {/* Opaque and above the footer, so scrolling past its end uncovers the footer underneath (Footer.jsx) */}
+      <main ref={mainRef} className="relative z-[1] bg-page shadow-[0_24px_48px_-12px_rgb(0_0_0/0.3)]">
         <TrustStrip />
         <RangeGrid />
         <ConfiguratorTeaser />
