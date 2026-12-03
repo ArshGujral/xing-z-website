@@ -28,7 +28,7 @@ export default function Footer() {
               <li key={i} className="flex gap-3">
                 <Icon className="w-4 h-4 mt-0.5 flex-none text-accent" />
                 {href ? (
-                  <a href={href} {...(isExternal ? external : {})} className="hover:text-white transition-colors">
+                  <a href={href} {...(isExternal ? external : {})} className="py-3 -my-3 sm:py-0 sm:my-0 hover:text-white transition-colors">
                     {content}
                   </a>
                 ) : (
@@ -46,7 +46,7 @@ export default function Footer() {
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} className="text-white/60 hover:text-white text-sm transition-colors">
+                    <a href={link.href} {...(link.external ? external : {})} className="text-white/60 hover:text-white text-sm transition-colors">
                       {link.label}
                     </a>
                   </li>

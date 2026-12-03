@@ -245,18 +245,20 @@ export const footerLinks = [
     links: [
       { label: 'Why Xing-Z', href: '#why' },
       { label: 'Inside the Motor', href: '#inside' },
-      { label: 'Manufacturing & Quality', href: pages.manufacturing },
+      // Until their own pages exist, these point at the home-page section that covers them.
+      { label: 'Manufacturing & Quality', href: '#why' },
       { label: 'Dealers & OEM', href: '#dealers' },
-      { label: 'About Us', href: pages.about },
+      { label: 'About Us', href: '#top' },
     ],
   },
   {
     title: 'Help',
     links: [
       { label: '3D Configurator', href: pages.configurator },
-      { label: 'Downloads', href: pages.downloads },
-      { label: 'Support & FAQ', href: pages.support },
-      { label: 'Contact & Where to Buy', href: pages.contact },
+      // There are no downloads or FAQ pages yet: the catalogue and support both come over WhatsApp.
+      { label: 'Get the catalogue', href: whatsappLink('Hi Xing-Z, please send me your full catalogue.'), external: true },
+      { label: 'Support on WhatsApp', href: whatsappLink("Hi Xing-Z, I need help with a motor or pump I bought."), external: true },
+      { label: 'Contact & Where to Buy', href: '#contact' },
     ],
   },
 ]

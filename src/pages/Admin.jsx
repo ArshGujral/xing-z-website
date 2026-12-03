@@ -21,8 +21,8 @@ import {
 const field =
   'w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2.5 text-white text-sm placeholder:text-white/35 focus:outline-none focus:border-[#229784]/70'
 const label = 'block text-white/70 text-xs font-medium mb-1.5'
-const primary = 'px-5 py-2.5 rounded-full bg-white text-page text-sm font-semibold hover:bg-white/90 transition-colors disabled:opacity-50'
-const quiet = 'px-4 py-2.5 rounded-full bg-white/[0.06] text-white text-sm font-medium hover:bg-white/[0.12] transition-colors'
+const primary = 'px-5 py-2.5 rounded-2xl bg-white text-page text-sm font-semibold hover:bg-white/90 transition-colors disabled:opacity-50'
+const quiet = 'px-4 py-2.5 rounded-2xl bg-white/[0.06] text-white text-sm font-medium hover:bg-white/[0.12] transition-colors'
 
 const TOKEN_URL = `https://github.com/settings/personal-access-tokens/new`
 
@@ -160,7 +160,7 @@ function PhotoInput({ current, file, setFile }) {
         type="file"
         accept="image/png,image/jpeg,image/webp"
         onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-        className="text-white/70 text-sm file:mr-3 file:rounded-full file:border-0 file:bg-white/[0.08] file:px-4 file:py-2 file:text-white file:text-sm"
+        className="text-white/70 text-sm file:mr-3 file:rounded-xl file:border-0 file:bg-white/[0.08] file:px-4 file:py-2 file:text-white file:text-sm"
       />
     </div>
   )

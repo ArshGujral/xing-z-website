@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import SectionHeading, { container } from './SectionHeading.jsx'
-import { asset, pages, parts } from '../content/site.js'
+import { asset, external, parts, whatsappLink } from '../content/site.js'
 
 // Coordinates are the motor photo's pixels (456 × 900). The outer shell is that photo clipped along
 // its seams. The rotor, bearing and stator are drawn to the same perspective; the capacitor is a photo.
@@ -215,12 +215,14 @@ export default function InsideTheMotor() {
             muted="We'd like you to."
             intro="Every Xing-Z motor is built from named components. Here's what goes into our H Frame motor."
           />
+          {/* No materials page yet: the full list is sent over WhatsApp. */}
           <a
-            href={pages.inside}
+            href={whatsappLink('Hi Xing-Z, please send me the full materials list for the H Frame motor.')}
+            {...external}
             className="inline-flex items-center gap-1.5 self-start md:self-auto text-sm font-medium text-accent hover:text-accent-hi whitespace-nowrap transition-colors"
           >
-            Full materials breakdown
-            <ArrowRight className="w-4 h-4" />
+            Ask for the full materials list
+            <ArrowUpRight className="w-4 h-4" />
           </a>
         </div>
 
@@ -232,7 +234,7 @@ export default function InsideTheMotor() {
             >
               <button
                 onClick={() => setExploded((e) => !e)}
-                className="!absolute top-3 right-3 sm:top-4 sm:right-4 z-10 liquid-glass rounded-2xl px-4 py-1.5 text-white text-xs font-medium hover:bg-white/10 transition-colors"
+                className="!absolute top-3 right-3 sm:top-4 sm:right-4 z-10 liquid-glass rounded-2xl px-4 py-1.5 min-h-[44px] sm:min-h-0 inline-flex items-center text-white text-xs font-medium hover:bg-white/10 transition-colors"
               >
                 {exploded ? 'Assemble' : 'Explode'}
               </button>
