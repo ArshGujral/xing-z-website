@@ -22,18 +22,18 @@ const configureHref = (category) =>
 function Picture({ category }) {
   return category.image ? (
     <>
-      {/* Spotlight and floor shadow so black housings read against the card */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_50%_45%,rgba(255,226,206,0.13),transparent_70%)]" />
-      <div className="absolute left-1/2 bottom-[9%] -translate-x-1/2 w-1/2 h-5 rounded-[50%] bg-black/80 light:bg-black/25 blur-md" />
+      {/* A soft glow and a floor shadow so black housings read against the page */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_45%_at_50%_50%,rgba(34,151,132,0.16),transparent_70%)]" />
+      <div className="absolute left-1/2 bottom-[6%] -translate-x-1/2 w-[55%] h-6 rounded-[50%] bg-black/80 light:bg-black/20 blur-lg" />
       <img
         src={category.image}
         alt=""
         draggable="false"
-        className="absolute inset-0 w-full h-full object-contain px-6 pt-8 pb-7 drop-shadow-[0_14px_22px_rgba(0,0,0,0.55)] light:drop-shadow-[0_12px_16px_rgba(70,40,20,0.22)]"
+        className="absolute inset-0 w-full h-full object-contain px-2 pt-4 pb-8 drop-shadow-[0_14px_22px_rgba(0,0,0,0.55)] light:drop-shadow-[0_12px_16px_rgba(70,40,20,0.22)]"
       />
     </>
   ) : (
-    <Motor {...category.motor} className="absolute inset-0 w-full h-full p-7" />
+    <Motor {...category.motor} className="absolute inset-0 w-full h-full p-4" />
   )
 }
 
@@ -185,14 +185,8 @@ export default function RangeGrid() {
                     pointerEvents: pose.o ? undefined : 'none',
                   }}
                 >
-                  <div
-                    data-sway
-                    className={`relative w-full h-full rounded-2xl overflow-hidden border bg-page-2 bg-[radial-gradient(ellipse_at_50%_62%,rgba(34,151,132,0.22),transparent_65%)] transition-[box-shadow,border-color] duration-700 ${
-                      isFront
-                        ? 'border-white/25 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)] light:shadow-[0_30px_50px_-24px_rgb(20_60_55/0.35)]'
-                        : 'border-white/10'
-                    }`}
-                  >
+                  {/* No frame: the product stands on its own, with only its glow and floor shadow */}
+                  <div data-sway className="relative w-full h-full">
                     <Picture category={category} />
                   </div>
                 </Tag>
