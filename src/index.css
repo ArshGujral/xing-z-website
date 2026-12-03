@@ -156,18 +156,37 @@ html { scroll-behavior: smooth; }
 /* The glass lens that slides under the current segment (Hero's useGlassThumb moves it with GSAP).
    Frosted, with a bright upper rim and a faint lower one, like a drop of glass sitting on the rail. */
 .glass-thumb {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 55%, rgba(255, 255, 255, 0.14) 100%);
-  backdrop-filter: blur(6px) saturate(180%);
-  -webkit-backdrop-filter: blur(6px) saturate(180%);
+  /* Above the labels: the lens shows its own (magnified) copy of them, so the rail's text must not draw over it. */
+  z-index: 2;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(74, 84, 82, 0.94) 0%, rgba(38, 44, 43, 0.94) 55%, rgba(52, 60, 58, 0.94) 100%);
   box-shadow:
     inset 0 1px 0.5px rgba(255, 255, 255, 0.55),
     inset 0 -1px 0.5px rgba(255, 255, 255, 0.18),
     inset 0 0 0 0.5px rgba(255, 255, 255, 0.22),
-    0 4px 14px rgba(0, 0, 0, 0.35);
+    inset 0 0 calc(6px + 8px * var(--lens, 0)) rgba(255, 255, 255, calc(0.06 + 0.14 * var(--lens, 0))),
+    0 calc(4px + 6px * var(--lens, 0)) calc(14px + 12px * var(--lens, 0)) rgba(0, 0, 0, 0.35);
   opacity: 0;
   visibility: hidden;
   will-change: transform, width;
 }
+/* The rim bends light: a thin rainbow edge, faint at rest and bright while the lens swells (--lens, set in script). */
+.glass-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from 200deg, #ff7aa8, #ffd36b, #7dffb5, #6bcaff, #b48bff, #ff7aa8);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: calc(0.15 + 0.7 * var(--lens, 0));
+  pointer-events: none;
+}
+/* The lens's own copy of the rail's labels, magnified around its centre while it moves (useGlassThumb). */
+.glass-lens-copy { position: absolute; left: 0; pointer-events: none; }
 .metal-btn {
   color: #eef3f2;
   background: linear-gradient(180deg, #303736 0%, #181d1c 100%);
@@ -190,11 +209,12 @@ html[data-theme='light'] .metal-seg { color: rgba(20, 38, 35, 0.68); }
 html[data-theme='light'] .metal-seg:hover,
 html[data-theme='light'] .metal-seg[data-active='true'] { color: #0f1d1b; }
 html[data-theme='light'] .glass-thumb {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.55) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(246, 249, 248, 0.95) 100%);
   box-shadow:
     inset 0 1px 0.5px #fff,
     inset 0 0 0 0.5px rgba(20, 50, 45, 0.08),
-    0 3px 10px rgba(20, 60, 52, 0.18);
+    inset 0 0 calc(6px + 8px * var(--lens, 0)) rgba(20, 60, 52, calc(0.04 + 0.1 * var(--lens, 0))),
+    0 calc(3px + 6px * var(--lens, 0)) calc(10px + 12px * var(--lens, 0)) rgba(20, 60, 52, 0.18);
 }
 
 .text-copper {
