@@ -4,6 +4,7 @@ import Motor from './Motor.jsx'
 import SectionHeading, { container } from './SectionHeading.jsx'
 import { asset, external, pages, whatsappLink } from '../content/site.js'
 import { countWord, useRanges } from '../ranges.js'
+import { useGlassThumb } from '../useGlassThumb.js'
 
 // The ranges stand in a row in depth, after motion.dev's FX fallback example: the product nearest the centre sharp,
 // the others smaller and out of focus behind it. The row is tied to the page scroll: the section holds still while
@@ -62,6 +63,7 @@ export default function RangeGrid() {
   const stageRef = useRef(null)
   const trackRef = useRef(null)
   const namesRef = useRef(null)
+  const thumbRef = useRef(null)
   // pos: the row's place in ranges (fractional while moving), following the page scroll.
   const m = useRef({ pos: 0, aim: null, at: 0, n })
   m.current.n = n
@@ -214,10 +216,13 @@ export default function RangeGrid() {
     }
   }, [])
 
+  // The header's glass lens glides along the names to the range in focus.
+  useGlassThumb(namesRef, thumbRef, at)
+
   // On phones the names sit in one sideways row: keep the current one in view (the row only, never the page).
   useEffect(() => {
     const row = namesRef.current
-    const chip = row?.children[at]
+    const chip = row?.querySelector(`[data-index="${at}"]`)
     if (!row || !chip || row.scrollWidth <= row.clientWidth) return
     row.scrollTo({ left: chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2, behavior: 'smooth' })
   }, [at])
@@ -326,21 +331,27 @@ export default function RangeGrid() {
               </div>
             </div>
 
-            {/* Every range by name, so none is more than one tap away */}
-            <div ref={namesRef} className="mt-5 sm:mt-6 -mx-4 px-4 sm:mx-0 sm:px-0 flex sm:flex-wrap sm:justify-center gap-2 overflow-x-auto sm:overflow-visible [scrollbar-width:none]">
-              {ranges.map((category, i) => (
-                <button
-                  key={category.slug}
-                  type="button"
-                  onClick={() => go(i)}
-                  aria-pressed={i === at}
-                  className={`flex-none min-h-[44px] sm:min-h-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm transition-colors ${
-                    i === at ? 'bg-white text-page' : 'liquid-glass text-white/70 hover:text-white'
-                  }`}
-                >
-                  {category.name}
-                </button>
-              ))}
+            {/* Every range by name on the header's metal rail; the glass lens slides to the one in focus */}
+            <div className="mt-5 sm:mt-6 flex justify-center">
+              <div
+                ref={namesRef}
+                className="metal-rail relative flex max-w-full gap-0.5 p-1 rounded-[14px] overflow-x-auto [scrollbar-width:none]"
+              >
+                <span ref={thumbRef} aria-hidden="true" className="glass-thumb absolute left-0 top-1 bottom-1 rounded-[10px] pointer-events-none" />
+                {ranges.map((category, i) => (
+                  <button
+                    key={category.slug}
+                    type="button"
+                    data-index={i}
+                    data-active={i === at}
+                    onClick={() => go(i)}
+                    aria-pressed={i === at}
+                    className="metal-seg relative z-[1] flex-none h-11 sm:h-8 px-3 rounded-[10px] text-[0.7rem] font-semibold uppercase tracking-[0.12em] whitespace-nowrap"
+                  >
+                    {category.name}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
