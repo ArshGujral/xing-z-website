@@ -145,6 +145,10 @@ html { scroll-behavior: smooth; }
 @keyframes blade-flicker { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.8; } }
 .animate-blade { animation: blade-flicker 0.12s linear infinite; }
 
+/* Scroll reveals (src/useScrollReveal.js): waiting content stays hidden until GSAP fades it up. */
+.reveal-pending:not([data-reveal="stagger"]),
+.reveal-pending[data-reveal="stagger"] > * { opacity: 0; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .animate-float-3d, .animate-speed-dash, .animate-blade { animation: none; }

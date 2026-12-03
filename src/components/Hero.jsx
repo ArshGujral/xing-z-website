@@ -6,6 +6,7 @@ import AluRatesLink from './AluRatesLink.jsx'
 import { brand, contact, external, nav, whatsappLink } from '../content/site.js'
 import { useTheme } from '../theme.jsx'
 import { rangeMenu, useRanges } from '../ranges.js'
+import { gsap, useGSAP } from '../gsap.js'
 
 const tel = `tel:${contact.phone.replace(/\s/g, '')}`
 
@@ -14,6 +15,31 @@ const LOGO = { width: 873, height: 357 }
 
 const clamp01 = (t) => Math.min(1, Math.max(0, t))
 const lerp = (a, b, t) => a + (b - a) * t
+
+// The loading screen (src/loader/hide.js) stays up for at least this long; start the intro as it fades.
+const LOADER_MIN_MS = 900
+
+// Rise the hero's tagline, claim and buttons in as the loader fades. Under reduced motion they just appear.
+function useHeroIntro(scope) {
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('[data-intro]', {
+          autoAlpha: 0,
+          y: 18,
+          duration: 0.9,
+          ease: 'power3.out',
+          stagger: 0.1,
+          delay: Math.max(0, LOADER_MIN_MS - performance.now()) / 1000 + 0.1,
+          clearProps: 'opacity,visibility,transform',
+        })
+      })
+      return () => mm.revert()
+    },
+    { scope },
+  )
+}
 
 // Animate the single logo from the hero slot to the header slot as the page scrolls.
 function useLogoDock(logoRef, heroSlotRef, navSlotRef) {
@@ -196,8 +222,10 @@ export default function Hero() {
   const heroSlotRef = useRef(null)
   const navSlotRef = useRef(null)
   const barRef = useRef(null)
+  const introRef = useRef(null)
   const docked = useLogoDock(logoRef, heroSlotRef, navSlotRef)
   useAnchorScroll(barRef)
+  useHeroIntro(introRef)
 
   return (
     <>
@@ -333,7 +361,7 @@ export default function Hero() {
         <NeuralNoise {...(theme === 'light' ? { base: '#1a7a6b', glow: '#229784', strength: 0.7 } : { base: '#229784', glow: '#a0d5cd', strength: 0.9 })} />
         <div className="absolute inset-0 bg-hush" />
 
-        <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-5 sm:px-6 md:px-12 lg:px-16 pt-[calc(6rem+env(safe-area-inset-top))] pb-10">
+        <div ref={introRef} className="relative z-10 h-full flex flex-col items-center justify-center text-center px-5 sm:px-6 md:px-12 lg:px-16 pt-[calc(6rem+env(safe-area-inset-top))] pb-10">
           {/* Where the flying logo starts. Shown as-is only when motion is reduced and the logo stays docked. */}
           <img
             ref={heroSlotRef}
@@ -345,19 +373,19 @@ export default function Hero() {
           />
 
           {/* The tagline sits under the logo as a two-line caption about the logo's width, so the pair reads as one lockup. */}
-          <p className="font-tagline mt-4 text-white/80 text-[0.66rem] sm:text-xs uppercase tracking-[0.26em] leading-[1.9]">
+          <p data-intro className="font-tagline mt-4 text-white/80 text-[0.66rem] sm:text-xs uppercase tracking-[0.26em] leading-[1.9]">
             {brand.tagline[0]}
             <br />
             <span className="text-accent">{brand.tagline[1]}</span>
           </p>
 
-          <h1 className="mt-10 sm:mt-12 max-w-4xl text-white text-[1.65rem] sm:text-4xl md:text-5xl leading-[1.1] tracking-[-0.02em] text-balance">
+          <h1 data-intro className="mt-10 sm:mt-12 max-w-4xl text-white text-[1.65rem] sm:text-4xl md:text-5xl leading-[1.1] tracking-[-0.02em] text-balance">
             {brand.claim[0]} <span className="text-white/60">{brand.claim[1]}</span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-white/75 text-sm sm:text-base md:text-lg leading-relaxed text-balance">{brand.supporting}</p>
+          <p data-intro className="mt-5 max-w-xl text-white/75 text-sm sm:text-base md:text-lg leading-relaxed text-balance">{brand.supporting}</p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8 sm:mt-10">
+          <div data-intro className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-8 sm:mt-10">
             <a
               href={whatsappLink()}
               {...external}
