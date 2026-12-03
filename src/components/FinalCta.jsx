@@ -17,7 +17,7 @@ export default function FinalCta() {
       <div className="absolute inset-0 bg-hush-wide" />
 
       <div className={`relative ${container} py-24 md:py-32`}>
-        <div className="text-center">
+        <div data-reveal className="text-center">
           <p className="text-accent-hi text-xs sm:text-sm font-medium uppercase tracking-[0.18em]">Dealers & OEM</p>
           <h2 className="mt-4 text-white text-[1.65rem] sm:text-3xl md:text-4xl lg:text-[2.75rem] leading-[1.08] tracking-[-0.02em]">
             Sell the motor
@@ -29,7 +29,7 @@ export default function FinalCta() {
           </p>
         </div>
 
-        <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-5xl mx-auto">
+        <div data-reveal="stagger" className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 max-w-5xl mx-auto">
           {partnerOffers.map((offer, i) => {
             const Icon = ICONS[offer.icon]
             return (
@@ -61,7 +61,7 @@ export default function FinalCta() {
           })}
         </div>
 
-        <div className="mt-4 md:mt-6 max-w-5xl mx-auto liquid-glass !bg-page/50 rounded-3xl p-6 sm:p-8">
+        <div data-reveal className="mt-4 md:mt-6 max-w-5xl mx-auto liquid-glass !bg-page/50 rounded-3xl p-6 sm:p-8">
           <p className="text-center text-white/50 text-xs sm:text-sm font-medium uppercase tracking-[0.18em]">How to start</p>
           <ol className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-4">
             {partnerSteps.map((step, i) => (

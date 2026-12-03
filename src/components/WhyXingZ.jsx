@@ -9,13 +9,14 @@ export default function WhyXingZ() {
     <section id="why" className="pt-24 pb-20 md:py-28 border-t border-white/5">
       <div className={container}>
         <SectionHeading
+          data-reveal
           eyebrow="Why Xing-Z"
           title="Built better"
           muted="where it counts."
           intro="Four things buyers ask about before they switch suppliers, and how we answer them."
         />
 
-        <div className="mt-12 grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-reveal="stagger" className="mt-12 grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((reason) => {
             const Icon = ICONS[reason.icon]
             return (

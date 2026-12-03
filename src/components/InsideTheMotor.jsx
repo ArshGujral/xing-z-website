@@ -208,7 +208,7 @@ export default function InsideTheMotor() {
   return (
     <section id="inside" className="pt-24 pb-20 md:py-28 border-t border-white/5">
       <div className={container}>
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div data-reveal="stagger" className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <SectionHeading
             eyebrow="Inside the motor"
             title="Take one apart."
@@ -224,7 +224,7 @@ export default function InsideTheMotor() {
           </a>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10 items-center">
+        <div data-reveal="stagger" className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10 items-center">
           <div>
             <div
               ref={panelRef}

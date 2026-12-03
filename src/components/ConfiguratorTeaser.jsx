@@ -61,7 +61,7 @@ export default function ConfiguratorTeaser() {
   return (
     <section id="configurator" className="pt-24 pb-20 md:py-28 lg:pt-24 border-t border-white/5">
       <div className={`${container} grid gap-12 lg:gap-16 lg:grid-cols-2 items-center`}>
-        <div>
+        <div data-reveal="stagger">
           <SectionHeading
             eyebrow="3D configurator"
             title="Explore our range in 3D."
@@ -85,7 +85,7 @@ export default function ConfiguratorTeaser() {
           </div>
         </div>
 
-        <div className="min-w-0 rounded-3xl border border-white/10 bg-[radial-gradient(ellipse_at_50%_35%,rgba(34,151,132,0.16),rgba(255,255,255,0.02)_65%)] p-5 sm:p-8">
+        <div data-reveal className="min-w-0 rounded-3xl border border-white/10 bg-[radial-gradient(ellipse_at_50%_35%,rgba(34,151,132,0.16),rgba(255,255,255,0.02)_65%)] p-5 sm:p-8">
           <p className="flex items-center gap-1.5 text-xs text-white/60">
             <Box className="w-3.5 h-3.5" aria-hidden="true" />
             <a href={configuratorHref} className="hover:text-white underline-offset-4 hover:underline">{name}</a>

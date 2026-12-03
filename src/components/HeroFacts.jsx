@@ -10,7 +10,7 @@ export default function HeroFacts() {
     'Every motor tested before dispatch',
   ].filter(Boolean)
   return (
-    <ul className="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-white/70 text-xs sm:text-sm">
+    <ul data-intro className="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-white/70 text-xs sm:text-sm">
       {facts.map((fact) => (
         <li key={fact} className="inline-flex items-center gap-1.5">
           <Check className="w-3.5 h-3.5 text-accent-soft" aria-hidden="true" />
