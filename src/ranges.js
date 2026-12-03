@@ -9,6 +9,7 @@ const fromFamily = (catalogue, family) => {
   const known = categories.find((c) => c.family === family.id)
   return {
     slug: known?.slug ?? family.id,
+    family: family.id,
     name: family.name,
     productCode: productsOf(catalogue, family.id)[0]?.code,
     use: family.summary,
