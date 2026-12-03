@@ -111,6 +111,9 @@ html.theme-switching *::before {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .animate-dropdown { animation: dropdown-in 0.2s ease-out; }
+/* The range carousel's name and line, each time a new range comes to the front */
+@keyframes range-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { [class*='animate-[range-in'] { animation: none !important; } }
 .duration-400 { transition-duration: 400ms; }
 
 /* In-page links are scrolled by Hero's useAnchorScroll, which measures the bar; this covers everything else. */
