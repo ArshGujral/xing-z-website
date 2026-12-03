@@ -58,7 +58,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className={`${container} py-6 text-xs text-white/40`}>
+        <div className={`${container} pt-6 pb-24 sm:pb-6 text-xs text-white/60`}>
           © {new Date().getFullYear()} {brand.name}. All rights reserved.
         </div>
       </div>

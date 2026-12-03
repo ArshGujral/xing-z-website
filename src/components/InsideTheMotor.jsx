@@ -384,7 +384,7 @@ export default function InsideTheMotor() {
               </svg>
             </div>
             {/* Below the panel rather than inside it, where it collided with the capacitor on phones */}
-            <p className="mt-2 px-1 text-[10px] sm:text-[11px] text-white/40">
+            <p className="mt-2 px-1 text-[10px] sm:text-[11px] text-white/60">
               Outer parts and capacitor photographed; inner parts illustrated.
             </p>
           </div>
@@ -409,7 +409,7 @@ export default function InsideTheMotor() {
                         {part.brand}
                       </span>
                     ) : (
-                      <span className="ml-auto flex-none rounded-full border border-dashed border-white/20 px-2 py-0.5 text-[10px] text-white/40">
+                      <span className="ml-auto flex-none rounded-full border border-dashed border-white/20 px-2 py-0.5 text-[10px] text-white/60">
                         Add brand
                       </span>
                     )}

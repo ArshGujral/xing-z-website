@@ -208,7 +208,7 @@ export default function Hero() {
           {/* The glass sits behind the bar's contents rather than around them, so dropdowns aren't clipped by it. */}
           <div aria-hidden="true" data-solid={docked} className="nav-glass liquid-glass !absolute inset-0 rounded-2xl" />
 
-          <div className="relative flex items-center justify-between gap-6 h-14 sm:h-16 px-4 sm:px-5 md:px-8 lg:px-10">
+          <div className="relative flex items-center justify-between gap-3 min-[375px]:gap-6 h-14 sm:h-16 px-4 sm:px-5 md:px-8 lg:px-10">
             <span ref={navSlotRef} aria-hidden="true" className="h-9 sm:h-10 aspect-[873/357] shrink-0" />
 
             <div className="hidden lg:flex items-center gap-6 xl:gap-8">

@@ -115,6 +115,12 @@ html.theme-switching *::before {
 /* In-page links are scrolled by Hero's useAnchorScroll, which measures the bar; this covers everything else. */
 html { scroll-behavior: smooth; }
 
+/* Keyboard focus: one clear ring on every control in both themes; the browser's own ring vanishes on the dark glass. */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent-hi));
+  outline-offset: 2px;
+}
+
 /* The fixed nav bar: clear glass over the hero, tinted once the logo has docked so content scrolling under it stays quiet. */
 .nav-glass {
   transition: background-color 0.6s ease, backdrop-filter 0.6s ease, -webkit-backdrop-filter 0.6s ease, box-shadow 0.6s ease;

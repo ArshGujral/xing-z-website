@@ -18,7 +18,7 @@ export default function FinalCta() {
 
       <div className={`relative ${container} py-24 md:py-32`}>
         <div className="text-center">
-          <p className="text-accent text-xs sm:text-sm font-medium uppercase tracking-[0.18em]">Dealers & OEM</p>
+          <p className="text-accent-hi text-xs sm:text-sm font-medium uppercase tracking-[0.18em]">Dealers & OEM</p>
           <h2 className="mt-4 text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-[-0.02em]">
             Sell the motor
             <br />

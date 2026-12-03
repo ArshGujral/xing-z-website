@@ -7,10 +7,10 @@ export default function AluRatesLink({ className = '' }) {
     <a
       href={aluTracker}
       title="Aluminium rate tracker"
-      className={`liquid-glass h-9 rounded-2xl px-3.5 inline-flex items-center gap-1.5 text-white text-sm font-medium whitespace-nowrap hover:bg-white/10 transition-colors ${className}`}
+      className={`liquid-glass h-9 rounded-2xl px-3.5 inline-flex flex-none items-center gap-1.5 text-white text-sm font-medium whitespace-nowrap hover:bg-white/10 transition-colors ${className}`}
     >
       <TrendingUp className="w-4 h-4" aria-hidden="true" />
-      Alu rates
+      <span className="max-[374px]:sr-only">Alu rates</span>
     </a>
   )
 }
