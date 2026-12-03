@@ -4,7 +4,7 @@ export default function SectionHeading({ eyebrow, title, muted, intro, center = 
   return (
     <div className={center ? 'text-center max-w-2xl mx-auto' : 'max-w-2xl'}>
       <p className="text-accent text-xs sm:text-sm font-medium uppercase tracking-[0.18em]">{eyebrow}</p>
-      <h2 className="mt-4 text-white text-3xl sm:text-4xl md:text-5xl leading-[1.05] tracking-[-0.02em]">
+      <h2 className="mt-4 text-white text-[1.65rem] sm:text-3xl md:text-4xl lg:text-[2.75rem] leading-[1.08] tracking-[-0.02em]">
         {title} {muted && <span className="text-white/60">{muted}</span>}
       </h2>
       {intro && (

@@ -19,7 +19,7 @@ export default function FinalCta() {
       <div className={`relative ${container} py-24 md:py-32`}>
         <div className="text-center">
           <p className="text-accent-hi text-xs sm:text-sm font-medium uppercase tracking-[0.18em]">Dealers & OEM</p>
-          <h2 className="mt-4 text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-[1.05] tracking-[-0.02em]">
+          <h2 className="mt-4 text-white text-[1.65rem] sm:text-3xl md:text-4xl lg:text-[2.75rem] leading-[1.08] tracking-[-0.02em]">
             Sell the motor
             <br />
             <span className="text-white/60">built to last the season.</span>
@@ -52,11 +52,7 @@ export default function FinalCta() {
                 <a
                   href={whatsappLink(offer.cta.message)}
                   {...external}
-                  className={`mt-7 self-start px-5 sm:px-6 py-2.5 sm:py-3 rounded-2xl text-sm font-semibold transition-colors ${
-                    i === 0
-                      ? 'bg-white text-page hover:bg-white/90'
-                      : 'liquid-glass text-white hover:bg-white/10'
-                  }`}
+                  className={`mt-7 self-start btn ${i === 0 ? 'btn-primary' : 'btn-glass liquid-glass'}`}
                 >
                   {offer.cta.label}
                 </a>

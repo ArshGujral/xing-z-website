@@ -2,12 +2,26 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { ArrowRight, Box } from 'lucide-react'
 import SectionHeading, { container } from './SectionHeading.jsx'
 import PreviewStatus from './PreviewStatus.jsx'
-import { asset, external, pages, whatsappLink } from '../content/site.js'
+import { asset, categories, external, pages, whatsappLink } from '../content/site.js'
 import { loadCatalogue, productsOf, quoteMessage } from '../catalogue.js'
 
 const ModelViewer = lazy(() => import('./ModelViewer.jsx'))
 const EXHAUST_FAMILY = 'exhaust'
 const MARUTI_996_CODE = '996 (1 14)(M)'
+// The exhaust motor photo shows until the 3D model is ready, and stays if the device can't draw it.
+const EXHAUST_PHOTO = categories.find((category) => category.family === EXHAUST_FAMILY)?.image
+
+function StagePhoto() {
+  return (
+    <img
+      src={EXHAUST_PHOTO}
+      alt="Xing-Z exhaust motor"
+      width="476"
+      height="900"
+      className="absolute inset-0 w-full h-full object-contain p-10 sm:p-14 drop-shadow-[0_24px_30px_rgba(0,0,0,0.45)] light:drop-shadow-[0_18px_24px_rgba(20,70,62,0.2)]"
+    />
+  )
+}
 
 export default function ConfiguratorTeaser() {
   const stageRef = useRef(null)
@@ -57,13 +71,13 @@ export default function ConfiguratorTeaser() {
             <a
               href={whatsappLink(product ? quoteMessage(product, []) : "Hi Xing-Z, I'd like a quote for a 996 Exhaust motor.")}
               {...external}
-              className="px-5 sm:px-6 py-2.5 sm:py-3 bg-white text-page text-sm font-semibold rounded-2xl hover:bg-white/90 transition-colors"
+              className="btn btn-primary"
             >
               Quote the 996 Exhaust
             </a>
             <a
               href={asset(pages.configurator)}
-              className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 liquid-glass rounded-2xl text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+              className="btn btn-glass liquid-glass"
             >
               Explore 3D models
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -78,10 +92,10 @@ export default function ConfiguratorTeaser() {
           </p>
           <div ref={stageRef} className="relative mt-2 aspect-[4/3] md:aspect-[3/2] max-h-[25rem] overflow-hidden rounded-2xl">
             {product && nearStage ? (
-              <Suspense fallback={<PreviewStatus />}>
-                <ModelViewer modelId={featured.family.model} product={product} alt={`Xing-Z ${name}`} preview />
+              <Suspense fallback={EXHAUST_PHOTO ? <StagePhoto /> : <PreviewStatus />}>
+                <ModelViewer modelId={featured.family.model} product={product} photo={EXHAUST_PHOTO} alt={`Xing-Z ${name}`} preview />
               </Suspense>
-            ) : <PreviewStatus unavailable={featured === null} />}
+            ) : EXHAUST_PHOTO ? <StagePhoto /> : <PreviewStatus unavailable={featured === null} />}
           </div>
         </div>
       </div>

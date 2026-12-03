@@ -155,3 +155,13 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   .animate-float-3d, .animate-speed-dash, .animate-blade { animation: none; }
 }
+
+/* One button system: a solid primary and a glass secondary, same shape, size and label everywhere. */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 sm:px-6 py-2.5 sm:py-3 text-sm font-semibold whitespace-nowrap transition-colors;
+  }
+  .btn-primary { @apply bg-white text-page hover:bg-white/90; }
+  /* Pair with .liquid-glass in the markup: it is plain CSS, outside the layers @apply can reach. */
+  .btn-glass { @apply text-white hover:bg-white/10; }
+}

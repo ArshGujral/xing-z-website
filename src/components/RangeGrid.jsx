@@ -71,7 +71,7 @@ export default function RangeGrid() {
           <a
             href={whatsappLink('Hi Xing-Z, please send me your full catalogue.')}
             {...external}
-            className="liquid-glass self-start md:self-auto rounded-2xl px-5 py-2.5 text-white text-sm font-medium whitespace-nowrap hover:bg-white/10 transition-colors"
+            className="btn btn-glass liquid-glass self-start md:self-auto"
           >
             Get the catalogue
           </a>

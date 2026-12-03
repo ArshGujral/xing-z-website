@@ -6,6 +6,7 @@ import AluRatesLink from './AluRatesLink.jsx'
 import { brand, contact, external, nav, whatsappLink } from '../content/site.js'
 import { useTheme } from '../theme.jsx'
 import { rangeMenu, useRanges } from '../ranges.js'
+import HeroFacts from './HeroFacts.jsx'
 
 const tel = `tel:${contact.phone.replace(/\s/g, '')}`
 
@@ -351,7 +352,7 @@ export default function Hero() {
             <span className="text-accent">{brand.tagline[1]}</span>
           </p>
 
-          <h1 className="mt-10 sm:mt-12 max-w-4xl text-white text-[1.65rem] sm:text-4xl md:text-5xl leading-[1.1] tracking-[-0.02em] text-balance">
+          <h1 className="mt-10 sm:mt-12 max-w-4xl text-white text-[2rem] sm:text-5xl lg:text-[3.5rem] leading-[1.08] tracking-[-0.02em] text-balance">
             {brand.claim[0]} <span className="text-white/60">{brand.claim[1]}</span>
           </h1>
 
@@ -361,17 +362,19 @@ export default function Hero() {
             <a
               href={whatsappLink()}
               {...external}
-              className="px-5 sm:px-6 py-2.5 sm:py-3 bg-white text-page text-sm font-semibold rounded-2xl hover:bg-white/90 transition-colors"
+              className="btn btn-primary"
             >
               Get a quote on WhatsApp
             </a>
             <a
               href="#range"
-              className="px-5 sm:px-6 py-2.5 sm:py-3 liquid-glass rounded-2xl text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+              className="btn btn-glass liquid-glass"
             >
               See the range
             </a>
           </div>
+
+          <HeroFacts />
         </div>
       </section>
     </>

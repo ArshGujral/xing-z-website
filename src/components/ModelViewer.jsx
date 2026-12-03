@@ -240,7 +240,8 @@ export default function ModelViewer({ modelId, product, variants = [], photo, al
   }, [theme, status])
 
   const unavailable = !entry || status === 'fallback'
-  const showPhoto = !preview && unavailable
+  // The product photo stands in whenever the 3D model can't show: no WebGL, a failed load, or (in a preview) while it builds.
+  const showPhoto = Boolean(photo) && (unavailable || (preview && status !== 'ready'))
   const hideCanvas = unavailable || (preview && status !== 'ready')
 
   const toggleRotation = () => {
@@ -272,20 +273,20 @@ export default function ModelViewer({ modelId, product, variants = [], photo, al
           key={photo}
           src={photo}
           alt={alt}
-          className="absolute inset-0 w-full h-full object-contain p-10 sm:p-14 animate-dropdown drop-shadow-[0_24px_30px_rgba(0,0,0,0.45)] light:drop-shadow-[0_18px_24px_rgba(20,70,62,0.2)]"
+          className={`absolute inset-0 w-full h-full object-contain p-10 sm:p-14 ${preview ? '' : 'animate-dropdown'} drop-shadow-[0_24px_30px_rgba(0,0,0,0.45)] light:drop-shadow-[0_18px_24px_rgba(20,70,62,0.2)]`}
         />
       )}
       {entry && status === 'ready' && (
         <div className={`absolute flex gap-2 ${preview ? 'left-3 top-3' : 'right-4 top-14 sm:top-4'}`}>
-          <button type="button" className="rounded-2xl border border-white/15 bg-page/80 px-3 py-2 text-xs text-white" aria-pressed={rotating}
+          <button type="button" className="liquid-glass !bg-page/70 rounded-xl px-3 py-2 text-xs font-medium text-white hover:!bg-page/90 transition-colors" aria-pressed={rotating}
             onClick={toggleRotation}>
             {rotationLabel}
           </button>
-          <button type="button" className="rounded-2xl border border-white/15 bg-page/80 px-3 py-2 text-xs text-white"
+          <button type="button" className="liquid-glass !bg-page/70 rounded-xl px-3 py-2 text-xs font-medium text-white hover:!bg-page/90 transition-colors"
             onClick={resetView}>Reset view</button>
         </div>
       )}
-      {preview && (unavailable || status === 'loading') && <PreviewStatus unavailable={unavailable} />}
+      {preview && !photo && (unavailable || status === 'loading') && <PreviewStatus unavailable={unavailable} />}
       {!preview && entry && status === 'loading' && (
         <div className="absolute inset-0 flex items-center justify-center text-white/50 text-sm">Building the model…</div>
       )}
