@@ -11,7 +11,8 @@ const GLASS_GLIDE = CustomEase.create('glassGlide', 'M0,0 C0.32,0 0.22,1.02 0.62
 // Liquid Glass, after iOS: while the lens travels it swells, magnifies the labels under it and bends them at its rim
 // with a colour fringe, then settles back to a plain glass pill. Safari can't distort what lies behind an element
 // (no SVG filters in backdrop-filter), so the lens draws its own copy of the rail's labels, kept aligned with the rail
-// and magnified around the lens centre.
+// and magnified around the lens centre. The copy carries the rail's own surface too, under a tint that is the
+// selection's colour at rest and clears while the lens travels, so on the move it reads as clear glass over the bar.
 const MAG = 1.22 // magnification at full swell
 
 function buildLens(rail, thumb) {
@@ -26,6 +27,15 @@ function buildLens(rail, thumb) {
   copy.style.width = `${rail.scrollWidth}px`
   copy.style.height = `${rail.offsetHeight}px`
   copy.style.top = `${-thumb.offsetTop}px`
+  const surface = getComputedStyle(rail)
+  copy.style.backgroundColor = surface.backgroundColor
+  copy.style.backgroundImage = surface.backgroundImage
+  const tint = document.createElement('span')
+  tint.className = 'glass-lens-tint'
+  tint.style.backgroundImage = getComputedStyle(thumb).backgroundImage
+  const labels = document.createElement('span')
+  labels.className = 'glass-lens-labels'
+  copy.append(tint, labels)
   rail.querySelectorAll('.metal-seg').forEach((seg) => {
     if (thumb.contains(seg)) return
     const r = seg.getBoundingClientRect()
@@ -34,7 +44,7 @@ function buildLens(rail, thumb) {
     c.innerHTML = seg.innerHTML
     c.dataset.active = seg.dataset.active
     c.style.cssText = `position:absolute;display:flex;align-items:center;justify-content:center;left:${r.left - box.left + rail.scrollLeft}px;top:${r.top - box.top}px;width:${r.width}px;height:${r.height}px;transition:none`
-    copy.append(c)
+    labels.append(c)
   })
   return copy
 }
@@ -47,8 +57,15 @@ function syncLens(rail, thumb, lens) {
   const w = thumb.offsetWidth
   const k = Math.max(0, (lens.m - 1) / (MAG - 1)) // 0 at rest, 1 at full swell
   copy.style.transformOrigin = `${x + w / 2}px ${thumb.offsetTop + thumb.offsetHeight / 2}px`
+  const tint = copy.querySelector('.glass-lens-tint')
+  if (tint) {
+    tint.style.left = `${x}px`
+    tint.style.top = `${thumb.offsetTop}px`
+    tint.style.width = `${w}px`
+    tint.style.height = `${thumb.offsetHeight}px`
+  }
   copy.style.transform = `translateX(${-x}px) scale(${lens.m})`
-  copy.style.filter = k > 0.02
+  copy.querySelector('.glass-lens-labels').style.filter = k > 0.02
     ? `drop-shadow(${(-1.4 * k).toFixed(2)}px 0 rgba(255,40,110,${(0.6 * k).toFixed(2)})) drop-shadow(${(1.4 * k).toFixed(2)}px 0 rgba(30,150,255,${(0.6 * k).toFixed(2)}))`
     : 'none'
   thumb.style.setProperty('--lens', k.toFixed(3))

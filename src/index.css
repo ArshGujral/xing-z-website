@@ -185,8 +185,31 @@ html { scroll-behavior: smooth; }
   opacity: calc(0.15 + 0.7 * var(--lens, 0));
   pointer-events: none;
 }
-/* The lens's own copy of the rail's labels, magnified around its centre while it moves (useGlassThumb). */
+/* The lens's own copy of the rail (its surface and labels), magnified around its centre while it moves (useGlassThumb).
+   The tint is the selection's colour: solid at rest, nearly clear while the lens travels, so it reads as clear glass. */
 .glass-lens-copy { position: absolute; left: 0; pointer-events: none; }
+.glass-lens-labels { position: absolute; inset: 0; }
+.glass-lens-tint { position: absolute; border-radius: 10px; opacity: calc(1 - 0.88 * var(--lens, 0)); }
+/* The glass's own highlights, drawn over the copy so they stay while the tint clears. */
+.glass-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.18),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.22),
+    inset 0 0 calc(6px + 8px * var(--lens, 0)) rgba(255, 255, 255, calc(0.06 + 0.2 * var(--lens, 0)));
+  pointer-events: none;
+}
+html[data-theme='light'] .glass-thumb::before {
+  box-shadow:
+    inset 0 1px 0.5px #fff,
+    inset 0 0 0 0.5px rgba(20, 50, 45, 0.1),
+    inset 0 0 calc(6px + 8px * var(--lens, 0)) rgba(20, 60, 52, calc(0.04 + 0.12 * var(--lens, 0)));
+}
 .metal-btn {
   color: #eef3f2;
   background: linear-gradient(180deg, #303736 0%, #181d1c 100%);
