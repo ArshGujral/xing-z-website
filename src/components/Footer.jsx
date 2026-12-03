@@ -23,7 +23,7 @@ export default function Footer() {
   useFooterReveal(footerRef, innerRef)
 
   return (
-    <footer ref={footerRef} id="contact" className="border-t border-white/10 bg-page-3 max-xl:pb-[calc(4.5rem+env(safe-area-inset-bottom))]">
+    <footer ref={footerRef} id="contact" className="border-t border-white/10 bg-page-3">
       <div ref={innerRef} className="origin-bottom will-change-[opacity,transform,filter]">
         <div className={`${container} py-14 md:py-20 grid gap-12 lg:grid-cols-[1.2fr_2fr]`}>
           <div>
