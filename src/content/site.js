@@ -142,7 +142,7 @@ export const reasons = [
   {
     icon: 'testing',
     title: 'Quality Testing',
-    text: 'Motors are checked 3 Times on our test line before dispatch, so faults stay at the factory, not at your counter.',
+    text: 'Motors are checked 3 times on our test line before dispatch, so faults stay at the factory, not at your counter.',
   },
   {
     icon: 'supply',
