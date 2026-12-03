@@ -6,7 +6,7 @@ import AluRatesLink from './AluRatesLink.jsx'
 import { brand, contact, external, nav, whatsappLink } from '../content/site.js'
 import { useTheme } from '../theme.jsx'
 import { rangeMenu, useRanges } from '../ranges.js'
-import { gsap, useGSAP } from '../gsap.js'
+import { gsap, useGSAP, CustomEase } from '../gsap.js'
 
 const tel = `tel:${contact.phone.replace(/\s/g, '')}`
 
@@ -181,9 +181,34 @@ const NAV_ICONS = {
 }
 
 // The nav link whose section sits under the middle of the screen; none while the hero fills it.
+// pin(href) holds a clicked link active until the scroll it started settles, so the glass thumb goes straight
+// there instead of stopping at every section the page passes on the way.
+const PIN_FALLBACK_MS = 1400
+
 function useActiveSection(hrefs) {
-  const [active, setActive] = useState(null)
+  const [spied, setActive] = useState(null)
+  const [pinned, setPinned] = useState(null)
   const key = hrefs.join(' ')
+
+  useEffect(() => {
+    if (!pinned) return
+    let timer
+    const release = () => setPinned(null)
+    // A smooth scroll fires scroll events until it lands; release once they stop (scrollend where supported).
+    const onScroll = () => {
+      clearTimeout(timer)
+      timer = setTimeout(release, 180)
+    }
+    const fallback = setTimeout(release, PIN_FALLBACK_MS)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('scrollend', release)
+    return () => {
+      clearTimeout(timer)
+      clearTimeout(fallback)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('scrollend', release)
+    }
+  }, [pinned])
 
   useEffect(() => {
     const sections = key
@@ -207,10 +232,59 @@ function useActiveSection(hrefs) {
     return () => observer.disconnect()
   }, [key])
 
-  return active
+  return [pinned ?? spied, setPinned]
 }
 
-function NavItem({ item, isOpen, isActive, onOpen, onClose }) {
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// The glide: eases off the mark, travels, and lands with about 1% of overshoot. Overshoot scales with distance,
+// so anything bigger throws the thumb past the rail's ends on long hops; the springiness lives in the squeeze.
+const GLASS_GLIDE = CustomEase.create('glassGlide', 'M0,0 C0.32,0 0.22,1.02 0.62,1.01 0.8,1.003 0.9,1 1,1')
+
+// Slide one glass thumb under the active segment, like Apple's Liquid Glass switch: it squeezes as it sets off,
+// glides with a soft spring overshoot, and fades away when no segment is active.
+function useGlassThumb(railRef, thumbRef, activeHref) {
+  const place = (animate) => {
+    const thumb = thumbRef.current
+    const seg = railRef.current?.querySelector('[data-active="true"]')
+    if (!thumb) return
+    if (!seg) {
+      gsap.to(thumb, { autoAlpha: 0, scale: 0.9, duration: animate ? 0.3 : 0, ease: 'power2.out', overwrite: 'auto' })
+      return
+    }
+    // Measured on screen: each segment sits in its own positioned wrapper, so offsetLeft would read 0.
+    const target = { x: seg.getBoundingClientRect().left - railRef.current.getBoundingClientRect().left, width: seg.offsetWidth }
+    const hidden = Number(gsap.getProperty(thumb, 'opacity')) < 0.05
+    if (!animate || reducedMotion()) {
+      gsap.set(thumb, { ...target, autoAlpha: 1, scale: 1, scaleX: 1, scaleY: 1 })
+      return
+    }
+    if (hidden) {
+      // First appearance: grow in place rather than sliding from wherever it last was.
+      gsap.set(thumb, { ...target, scale: 0.85 })
+      gsap.to(thumb, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'back.out(2)', overwrite: 'auto' })
+      return
+    }
+    gsap.to(thumb, { ...target, duration: 0.5, ease: GLASS_GLIDE, overwrite: 'auto' })
+    gsap
+      .timeline()
+      .to(thumb, { scaleY: 0.86, scaleX: 1.06, duration: 0.18, ease: 'power2.out' })
+      .to(thumb, { scaleY: 1, scaleX: 1, duration: 0.6, ease: 'elastic.out(1, 0.5)' })
+  }
+
+  useGSAP(() => place(true), { dependencies: [activeHref] })
+
+  // Segments change width with the font load and the breakpoints; keep the thumb under its segment.
+  useEffect(() => {
+    const rail = railRef.current
+    if (!rail) return
+    const resize = new ResizeObserver(() => place(false))
+    resize.observe(rail)
+    return () => resize.disconnect()
+  }, [])
+}
+
+function NavItem({ item, isOpen, isActive, onOpen, onClose, onPick }) {
   const hasDropdown = Boolean(item.items)
   const Icon = NAV_ICONS[item.href]
 
@@ -224,7 +298,8 @@ function NavItem({ item, isOpen, isActive, onOpen, onClose }) {
         href={item.href}
         data-active={isActive}
         aria-current={isActive ? 'location' : undefined}
-        className="metal-seg flex items-center gap-1.5 h-8 px-2.5 2xl:px-3 rounded-[10px] text-[0.7rem] font-semibold uppercase tracking-[0.1em] 2xl:tracking-[0.12em] whitespace-nowrap"
+        onClick={() => onPick(item.href)}
+        className="metal-seg relative z-[1] flex items-center gap-1.5 h-8 px-2.5 2xl:px-3 rounded-[10px] text-[0.7rem] font-semibold uppercase tracking-[0.1em] 2xl:tracking-[0.12em] whitespace-nowrap"
       >
         {Icon && <Icon className="hidden 2xl:block w-3.5 h-3.5" aria-hidden="true" />}
         {item.label}
@@ -261,7 +336,10 @@ export default function Hero() {
   // The Range menu lists whatever ranges the catalogue holds.
   const ranges = useRanges()
   const menu = nav.map((item) => (item.href === '#range' ? { ...item, items: rangeMenu(ranges) } : item))
-  const activeHref = useActiveSection(nav.map((item) => item.href))
+  const [activeHref, pinActive] = useActiveSection(nav.map((item) => item.href))
+  const railRef = useRef(null)
+  const thumbRef = useRef(null)
+  useGlassThumb(railRef, thumbRef, activeHref)
 
   const logoRef = useRef(null)
   const heroSlotRef = useRef(null)
@@ -284,7 +362,8 @@ export default function Hero() {
           <div className="relative flex items-center justify-between gap-6 h-14 sm:h-16 px-4 sm:px-5 md:px-8 lg:px-10">
             <span ref={navSlotRef} aria-hidden="true" className="h-9 sm:h-10 aspect-[873/357] shrink-0" />
 
-            <div className="metal-rail hidden xl:flex items-center gap-0.5 p-1 rounded-[14px]">
+            <div ref={railRef} className="metal-rail relative hidden xl:flex items-center gap-0.5 p-1 rounded-[14px]">
+              <span ref={thumbRef} aria-hidden="true" className="glass-thumb absolute left-0 top-1 h-8 rounded-[10px] pointer-events-none" />
               {menu.map((item) => (
                 <NavItem
                   key={item.label}
@@ -293,6 +372,7 @@ export default function Hero() {
                   isActive={activeHref === item.href}
                   onOpen={setOpenDropdown}
                   onClose={() => setOpenDropdown(null)}
+                  onPick={pinActive}
                 />
               ))}
             </div>
