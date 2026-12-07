@@ -6,9 +6,7 @@
       "summary": "Higher RPM for stronger air throw in smaller coolers.",
       "photo": "products/high-speed-motors.webp",
       "model": "high-speed",
-      "variants": [
-        "Without ring"
-      ],
+      "variants": [],
       "options": [
         {
           "key": "Size",
