@@ -176,7 +176,7 @@ function ProductEditor({ catalogue, initial, onCancel, onSave, busy }) {
   const [file, setFile] = useState(null)
   const familyOptions = (id) => catalogue.families.find((f) => f.id === id)?.options
   const groups = useMemo(() => optionGroups(productsOf(catalogue, family), familyOptions(family)), [catalogue, family])
-  const suggestions = Object.fromEntries(groups.map((g) => [g.key, g.values]))
+  const suggestions = Object.fromEntries(groups.map((g) => [g.key, allValues(g, familyOptions(family)?.find((o) => o.key === g.key)?.values)]))
   const [rows, setRows] = useState(() =>
     initial
       ? Object.entries(initial.attributes ?? {}).map(([key, value]) => ({ key, value }))
@@ -297,6 +297,12 @@ function OrderButtons({ list, i, onMove, what }) {
 const lockedKey = (g) => g.from === RING
 const lockedValue = (g, v) => g.from === RING && v.from === NO_RING
 
+// A range's saved list can hold values no product uses yet (added ahead of the product); they keep their saved place.
+const allValues = (g, saved = []) => {
+  const rank = (v) => saved.indexOf(v) + 1 || saved.length + 1
+  return [...g.values, ...saved.filter((v) => !g.values.includes(v))].sort((a, b) => rank(a) - rank(b))
+}
+
 function OptionsEditor({ groups, setGroups, count }) {
   const set = (i, patch) => setGroups(groups.map((g, j) => (j === i ? { ...g, ...patch } : g)))
   const remove = (i) => {
@@ -323,7 +329,7 @@ function OptionsEditor({ groups, setGroups, count }) {
           </div>
           <div className="mt-2 flex flex-col gap-1.5 pl-3 border-l border-white/10">
             {g.values.map((v, k) => (
-              <div key={v.from ?? k} className="flex items-center gap-2">
+              <div key={v.id ?? v.from} className="flex items-center gap-2">
                 <input
                   value={v.value}
                   onChange={(e) => set(i, { values: g.values.map((x, n) => (n === k ? { ...x, value: e.target.value } : x)) })}
@@ -331,13 +337,39 @@ function OptionsEditor({ groups, setGroups, count }) {
                   title={lockedValue(g, v) ? 'The 3D models use this value, so it stays as it is.' : undefined}
                   className={`${field}${lockedValue(g, v) ? ' opacity-60' : ''}`}
                   aria-label={`${g.key} value`}
+                  placeholder="New value"
                 />
                 {g.from !== null && (
                   <OrderButtons list={g.values} i={k} onMove={(by) => set(i, { values: move(g.values, k, by) })} what="value" />
                 )}
+                {g.from !== null &&
+                  (v.unused ? (
+                    <button
+                      type="button"
+                      onClick={() => set(i, { values: g.values.filter((_, n) => n !== k) })}
+                      className="w-8 h-8 flex-none rounded-lg text-white/50 hover:text-white hover:bg-white/[0.06]"
+                      aria-label={`Remove ${v.value || 'new value'}`}
+                    >
+                      <X className="w-4 h-4 mx-auto" />
+                    </button>
+                  ) : (
+                    g.values.some((x) => x.unused) && <span className="w-8 flex-none" />
+                  ))}
               </div>
             ))}
+            {g.from !== null && (
+              <button
+                type="button"
+                onClick={() => set(i, { values: [...g.values, { id: `new-${Date.now()}`, from: null, value: '', unused: true }] })}
+                className="self-start px-3 py-2 rounded-xl text-white/70 text-sm font-medium hover:text-white hover:bg-white/[0.06] transition-colors"
+              >
+                <Plus className="w-4 h-4 inline -mt-0.5 mr-1" /> Add value
+              </button>
+            )}
           </div>
+          {g.values.some((v) => v.unused) && (
+            <p className="mt-2 text-white/45 text-xs">A value with no product yet stays hidden from visitors until a product uses it.</p>
+          )}
           {g.from === null && <p className="mt-2 text-white/45 text-xs">Every product in this range gets this value; change single products afterwards.</p>}
         </div>
       ))}
@@ -362,7 +394,12 @@ function FamilyEditor({ catalogue, initial, onCancel, onSave, busy }) {
   const taken = isNew && catalogue.families.some((f) => f.id === id)
   const products = isNew ? [] : productsOf(catalogue, initial.id)
   const [groups, setGroups] = useState(() =>
-    optionGroups(products, initial?.options).map((g) => ({ id: g.key, from: g.key, key: g.key, values: g.values.map((v) => ({ from: v, value: v })) })),
+    optionGroups(products, initial?.options).map((g) => ({
+      id: g.key,
+      from: g.key,
+      key: g.key,
+      values: allValues(g, initial?.options?.find((o) => o.key === g.key)?.values).map((v) => ({ from: v, value: v, unused: !g.values.includes(v) })),
+    })),
   )
   const keys = groups.map((g) => g.key.trim())
   const badOptions =
