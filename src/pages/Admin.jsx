@@ -519,9 +519,14 @@ function Dashboard({ token, login, onSignOut }) {
       if (e.status === 409 || e.status === 422) {
         setError('The catalogue was changed somewhere else in the meantime. It has been reloaded; please make your change again.')
         await load()
+      } else if (e.status === 403) {
+        // GitHub's own wording ("Resource not accessible by personal access token") tells the owner nothing.
+        setError(`Not saved: this token can read ${REPO.name} but not change it. On GitHub, set the token's Repository permission "Contents" to "Read and write", then try again.`)
       } else {
         setError(e.message)
       }
+      // The message sits above the form; a long form would otherwise hide it and the save would seem to do nothing.
+      window.scrollTo({ top: 0, behavior: 'smooth' })
     } finally {
       setBusy(false)
     }
