@@ -13,7 +13,8 @@
         {
           "key": "Size",
           "values": [
-            "1\""
+            "1\"",
+            "1 1/4\""
           ]
         },
         {
@@ -33,8 +34,9 @@
         {
           "key": "Ring",
           "values": [
-            "With ring",
-            "With black ring"
+            "With Ring",
+            "Without Ring",
+            "With Black Ring"
           ]
         },
         {
@@ -116,7 +118,7 @@
         "Size": "1\"",
         "Stamping": "Maruti",
         "Speeds": "1-speed",
-        "Ring": "With ring",
+        "Ring": "With Ring",
         "Shaft support": "Bush"
       }
     },
@@ -129,7 +131,7 @@
         "Size": "1\"",
         "Stamping": "Maruti",
         "Speeds": "3-speed",
-        "Ring": "With ring",
+        "Ring": "With Ring",
         "Shaft support": "Bush"
       }
     },
@@ -142,7 +144,7 @@
         "Size": "1\"",
         "Stamping": "CRC",
         "Speeds": "1-speed",
-        "Ring": "With ring",
+        "Ring": "With Ring",
         "Shaft support": "Bush"
       }
     },
@@ -155,7 +157,7 @@
         "Size": "1\"",
         "Stamping": "CRC",
         "Speeds": "3-speed",
-        "Ring": "With black ring",
+        "Ring": "Without Ring",
         "Shaft support": "Bush"
       }
     },
