@@ -338,6 +338,7 @@ function OptionsEditor({ groups, setGroups, count }) {
                   className={`${field}${lockedValue(g, v) ? ' opacity-60' : ''}`}
                   aria-label={`${g.key} value`}
                   placeholder="New value"
+                  autoFocus={v.from === null}
                 />
                 {g.from !== null && (
                   <OrderButtons list={g.values} i={k} onMove={(by) => set(i, { values: move(g.values, k, by) })} what="value" />
@@ -361,7 +362,7 @@ function OptionsEditor({ groups, setGroups, count }) {
               <button
                 type="button"
                 onClick={() => set(i, { values: [...g.values, { id: `new-${Date.now()}`, from: null, value: '', unused: true }] })}
-                className="self-start px-3 py-2 rounded-xl text-white/70 text-sm font-medium hover:text-white hover:bg-white/[0.06] transition-colors"
+                className="self-start px-3 py-2 rounded-xl text-white text-sm font-medium hover:bg-white/[0.06] transition-colors"
               >
                 <Plus className="w-4 h-4 inline -mt-0.5 mr-1" /> Add value
               </button>
