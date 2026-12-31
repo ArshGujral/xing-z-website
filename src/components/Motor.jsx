@@ -30,7 +30,7 @@ export default function Motor({
   const copper = `url(#${id}c)`
 
   return (
-    <svg viewBox="0 0 260 170" className={className} aria-hidden="true">
+    <svg viewBox="0 0 260 170" preserveAspectRatio="xMidYMax meet" className={className} aria-hidden="true">
       <defs>
         <linearGradient id={`${id}b`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" style={tone(lo)} />

@@ -26,6 +26,7 @@ const SECOND_AXIS_DELAY = 450
 const ASSEMBLED = { transform: 'translate(62px, -35px) scale(1.12)', origin: '228px 450px' }
 
 // Numbered badges in exploded positions: badge centre and the point its leader touches.
+// They are drawn larger on phones, where the whole view shrinks to about a quarter of its size.
 const CALLOUTS = [
   { part: 0, badge: [-420, 169], target: [-322, 169] },
   { part: 1, badge: [1000, -38], target: [287, -38] },
@@ -227,18 +228,11 @@ export default function InsideTheMotor() {
         </div>
 
         <div data-reveal="stagger" className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10 items-center">
-          <div>
+          <div className="relative">
             <div
               ref={panelRef}
               className="relative aspect-[1540/1370] overflow-hidden rounded-3xl border border-white/10 bg-[radial-gradient(ellipse_at_50%_50%,rgba(34,151,132,0.16),rgba(255,255,255,0.015)_70%)]"
             >
-              <button
-                onClick={() => setExploded((e) => !e)}
-                className="!absolute top-3 right-3 sm:top-4 sm:right-4 z-10 liquid-glass rounded-2xl px-4 py-1.5 min-h-[44px] sm:min-h-0 inline-flex items-center text-white text-xs font-medium hover:bg-white/10 transition-colors"
-              >
-                {exploded ? 'Assemble' : 'Explode'}
-              </button>
-
               <svg
                 viewBox="-480 -270 1540 1370"
                 className="absolute inset-0 w-full h-full"
@@ -375,8 +369,8 @@ export default function InsideTheMotor() {
                             opacity="0.7"
                           />
                           <circle cx={tx} cy={ty} r="7" fill="#a0d5cd" />
-                          <circle cx={bx} cy={by} r="40" stroke="#229784" strokeWidth="4" style={{ fill: 'rgb(var(--page))' }} />
-                          <text x={bx} y={by + 14} textAnchor="middle" fontSize="40" fontWeight="600" style={{ fill: 'rgb(var(--accent-soft))' }}>
+                          <circle cx={bx} cy={by} className="[r:55px] sm:[r:40px]" stroke="#229784" strokeWidth="4" style={{ fill: 'rgb(var(--page))' }} />
+                          <text x={bx} y={by} dominantBaseline="central" textAnchor="middle" className="text-[58px] sm:text-[40px]" fontWeight="600" style={{ fill: 'rgb(var(--accent-soft))' }}>
                             {part + 1}
                           </text>
                         </g>
@@ -386,10 +380,17 @@ export default function InsideTheMotor() {
                 </g>
               </svg>
             </div>
-            {/* Below the panel rather than inside it, where it collided with the capacitor on phones */}
-            <p className="mt-2 px-1 text-[10px] sm:text-[11px] text-white/60">
-              Outer parts and capacitor photographed; inner parts illustrated.
-            </p>
+            {/* Below the panel rather than inside it, where they covered the capacitor and callout 2 on phones.
+                From tablets up there is room for the button in the panel's corner. */}
+            <div className="mt-2 px-1 flex items-center justify-between gap-6">
+              <p className="text-[11px] leading-snug text-white/60">Outer parts and capacitor photographed; inner parts illustrated.</p>
+              <button
+                onClick={() => setExploded((e) => !e)}
+                className="sm:!absolute sm:top-4 sm:right-4 z-10 flex-none liquid-glass rounded-2xl px-4 py-1.5 min-h-[44px] sm:min-h-0 inline-flex items-center text-white text-xs font-medium hover:bg-white/10 transition-colors"
+              >
+                {exploded ? 'Assemble' : 'Explode'}
+              </button>
+            </div>
           </div>
 
           <ol className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
@@ -400,7 +401,7 @@ export default function InsideTheMotor() {
                 onMouseLeave={() => setActive(null)}
                 className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-2.5 pr-4 transition-colors hover:border-[#229784]/50"
               >
-                <img src={part.thumb} alt="" loading="lazy" className="w-14 h-14 flex-none rounded-lg object-cover" />
+                <img src={part.thumb} alt="" loading="lazy" className="w-20 h-20 sm:w-14 sm:h-14 flex-none rounded-lg object-cover" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <span className="w-5 h-5 flex-none rounded-full border border-[#229784]/70 text-accent-soft text-[10px] font-semibold flex items-center justify-center">

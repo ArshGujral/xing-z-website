@@ -95,7 +95,7 @@ export default function Configurator() {
         <div className={container}>
           <div className="max-w-2xl">
             <p className="text-accent text-xs sm:text-sm font-medium uppercase tracking-[0.18em]">3D configurator</p>
-            <h1 className="mt-4 text-white text-3xl sm:text-4xl md:text-5xl leading-[1.05] tracking-[-0.02em]">
+            <h1 className="mt-4 text-white text-3xl sm:text-4xl md:text-5xl leading-[1.05] tracking-[-0.02em] text-balance">
               Build your motor. <span className="text-white/60">Then get a quote.</span>
             </h1>
             <p className="mt-5 max-w-xl text-white/70 text-sm sm:text-base md:text-lg leading-relaxed">
@@ -151,7 +151,8 @@ export default function Configurator() {
                 <div className="flex flex-col gap-8">
                   <fieldset>
                     <legend className="text-white text-sm font-medium">Range</legend>
-                    <div className="mt-3 grid grid-cols-2 gap-2">
+                    {/* Phones: three cards to a row with the photo on top, so the products are big enough to recognise */}
+                    <div className="mt-3 grid grid-cols-3 sm:grid-cols-2 gap-2">
                       {catalogue.families
                         .filter((f) => productsOf(catalogue, f.id).length)
                         .map((f) => {
@@ -162,16 +163,16 @@ export default function Configurator() {
                               type="button"
                               onClick={() => chooseFamily(f.id)}
                               aria-pressed={active}
-                              className={`flex items-center gap-3 rounded-2xl border p-2 pr-3 text-left transition-colors ${
+                              className={`flex flex-col sm:flex-row items-center gap-2 sm:gap-3 rounded-2xl border p-2 sm:pr-3 text-center sm:text-left transition-colors ${
                                 active
                                   ? 'border-[#229784]/70 bg-[#229784]/10'
                                   : 'border-white/10 bg-white/[0.02] hover:border-white/25'
                               }`}
                             >
-                              <span className="w-11 h-11 flex-none rounded-xl bg-white/[0.04] p-1">
+                              <span className="w-full h-24 sm:w-11 sm:h-11 flex-none rounded-xl bg-white/[0.04] p-1.5 sm:p-1">
                                 <img src={asset(f.photo)} alt="" className="w-full h-full object-contain" loading="lazy" />
                               </span>
-                              <span className="text-white text-sm font-medium leading-tight">{f.name}</span>
+                              <span className="my-auto text-white text-[0.8125rem] sm:text-sm font-medium leading-tight">{f.name}</span>
                             </button>
                           )
                         })}

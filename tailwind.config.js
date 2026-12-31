@@ -18,6 +18,12 @@ export default {
       },
     },
   },
-  // `light:` for the few one-off tweaks the tokens don't cover.
-  plugins: [plugin(({ addVariant }) => addVariant('light', 'html[data-theme="light"] &'))],
+  plugins: [
+    plugin(({ addVariant }) => {
+      // `light:` for the few one-off tweaks the tokens don't cover.
+      addVariant('light', 'html[data-theme="light"] &')
+      // `roomy:` for tablets and desktops with height to spare; phones and short laptop windows keep the tighter layout.
+      addVariant('roomy', '@media (min-width: 640px) and (min-height: 721px)')
+    }),
+  ],
 }
