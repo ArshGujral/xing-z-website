@@ -9,7 +9,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // `white` is the foreground: white in dark mode, warm ink in light mode, so every
+        // `white` is the foreground: white in dark mode, dark pine ink in light mode, so every
         // text-white, border-white/10 and bg-white/5 follows the theme.
         white: token('fg'),
         page: { DEFAULT: token('page'), 2: token('page-2'), 3: token('page-3') },

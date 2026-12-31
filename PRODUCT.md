@@ -37,14 +37,14 @@ Selling is seasonal around the Indian summer cooler market. Orders, replacements
 - Range: eight product lines: high-speed, kit, 110, H Frame, exhaust, blower, capcan motors, and submersible pumps.
 - Real product photographs exist for high-speed, kit, 110, H Frame, exhaust and capcan motors and submersible pumps (`public/products/`); blower motors have none yet.
 - An exploded view of the H Frame motor (housing, end cover, bottom cover, capacitor from real photos; inner parts illustrated).
-- Planned pages not built yet: 3D configurator, Why Xing-Z, Inside the Motor, Manufacturing & Quality, Dealers, Downloads, Support/FAQ, About, Contact.
+- Planned pages not built yet: Why Xing-Z, Inside the Motor, Manufacturing & Quality, Dealers, Downloads, Support/FAQ, About, Contact.
 - Hosted as a static site on GitHub Pages (`ArshGujral/xing-z-website`); changes go live only when the owner approves a push.
 
 ## Brand Commitments
 
-- Name: Xing-Z. Logo: the XING-Z wordmark with a lightning bolt (white, black and copper versions in `public/`).
+- Name: Xing-Z. Logo: the XING-Z wordmark with a lightning bolt (white, black and teal versions in `public/`).
 - Tagline: "We don't just manufacture. We engineer."
-- Hero: copper wires with small electric shocks, and the logo docking into a liquid-glass nav bar on scroll (owner's request).
+- Hero: drifting teal filaments, and the logo docking into a liquid-glass nav bar on scroll (owner's request). The earlier copper look was removed at the owner's request; the drawn motor windings stay copper.
 - Both dark and light themes, with a switch.
 - WhatsApp is the primary action on every page.
 

@@ -292,6 +292,7 @@ export default function InsideTheMotor() {
                   <pattern id={`${id}-stack`} width="10" height="6" patternUnits="userSpaceOnUse">
                     <rect y="5" width="10" height="0.8" fill="rgba(0, 0, 0, 0.35)" />
                   </pattern>
+                  {/* The winding stays copper at the owner's request: the one place copper belongs on the site (DESIGN.md) */}
                   <linearGradient id={`${id}-copper`} x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0" stopColor="#5a1e0b" />
                     <stop offset="0.25" stopColor="#f2a57e" />

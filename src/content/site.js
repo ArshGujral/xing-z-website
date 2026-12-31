@@ -8,7 +8,7 @@ export const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//,
 export const brand = {
   name: 'Xing-Z',
   logoSrc: asset('xingz-logo-white.png'),
-  logoOnLight: asset('xingz-logo-teal.png'), // used in light mode; copper and black versions are alternatives
+  logoOnLight: asset('xingz-logo-teal.png'), // used in light mode; a black version is the alternative
   tagline: ["We don't just manufacture.", 'We engineer.'], // shown on two lines under the hero logo
   claim: ['Precision Engineered', 'Cooler Motors & Pumps'], // hero headline; the second part is muted
   supporting: 'Manufactured for consistent performance. Built for lasting partnerships.', // the line under the hero headline
