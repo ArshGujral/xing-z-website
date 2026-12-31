@@ -24,7 +24,7 @@ Confirmed: every motor is tested before dispatch.
 
 Not confirmed, so not claimed on the site (removed by the owner, October 2026):
 - "One of India's largest manufacturers of cooler motors and cooler pumps."
-- That the motors are copper-wound.
+- That the motors are copper-wound. The site's "Copper & Aluminium" winding text is not that claim: the owner wrote it and has confirmed that it stays.
 
 Also unconfirmed, but still shown: the capacitor brand, Tibcon, in the parts list (from a supplied photo of the part).
 
