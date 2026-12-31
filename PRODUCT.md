@@ -24,7 +24,7 @@ Confirmed: every motor is tested before dispatch.
 
 Not confirmed, so not claimed on the site (removed by the owner, October 2026):
 - "One of India's largest manufacturers of cooler motors and cooler pumps."
-- That the motors are copper-wound.
+- That the motors are copper-wound. The site's "Copper & Aluminium" winding text is not that claim: the owner wrote it and has confirmed that it stays.
 
 Also unconfirmed, but still shown: the capacitor brand, Tibcon, in the parts list (from a supplied photo of the part).
 
@@ -37,14 +37,14 @@ Selling is seasonal around the Indian summer cooler market. Orders, replacements
 - Range: eight product lines: high-speed, kit, 110, H Frame, exhaust, blower, capcan motors, and submersible pumps.
 - Real product photographs exist for high-speed, kit, 110, H Frame, exhaust and capcan motors and submersible pumps (`public/products/`); blower motors have none yet.
 - An exploded view of the H Frame motor (housing, end cover, bottom cover, capacitor from real photos; inner parts illustrated).
-- Planned pages not built yet: 3D configurator, Why Xing-Z, Inside the Motor, Manufacturing & Quality, Dealers, Downloads, Support/FAQ, About, Contact.
+- Planned pages not built yet: Why Xing-Z, Inside the Motor, Manufacturing & Quality, Dealers, Downloads, Support/FAQ, About, Contact.
 - Hosted as a static site on GitHub Pages (`ArshGujral/xing-z-website`); changes go live only when the owner approves a push.
 
 ## Brand Commitments
 
-- Name: Xing-Z. Logo: the XING-Z wordmark with a lightning bolt (white, black and copper versions in `public/`).
+- Name: Xing-Z. Logo: the XING-Z wordmark with a lightning bolt (white, black and teal versions in `public/`).
 - Tagline: "We don't just manufacture. We engineer."
-- Hero: copper wires with small electric shocks, and the logo docking into a liquid-glass nav bar on scroll (owner's request).
+- Hero: drifting teal filaments, and the logo docking into a liquid-glass nav bar on scroll (owner's request). The earlier copper look was removed at the owner's request; the drawn motor windings stay copper.
 - Both dark and light themes, with a switch.
 - WhatsApp is the primary action on every page.
 
@@ -54,7 +54,7 @@ The owner has, but has not yet supplied:
 - real numbers (years in business, motors made, cities served);
 - specifications for each model.
 
-Until they arrive, the site must not show invented numbers, quotes, partner logos or specs. Contact details (phone, WhatsApp number, email, address, GSTIN) are placeholders in `src/content/site.js`.
+Until they arrive, the site must not show invented numbers, quotes, partner logos or specs. The numbers strip and the empty "Add brand" tags show only in `npm run dev`; each appears on the live site once its real value is in `src/content/site.js`. The contact details there (phone, WhatsApp number, email, address, GSTIN) are the owner's real ones.
 
 ## Product Principles
 

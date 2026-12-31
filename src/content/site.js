@@ -8,7 +8,7 @@ export const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//,
 export const brand = {
   name: 'Xing-Z',
   logoSrc: asset('xingz-logo-white.png'),
-  logoOnLight: asset('xingz-logo-teal.png'), // used in light mode; copper and black versions are alternatives
+  logoOnLight: asset('xingz-logo-teal.png'), // used in light mode; a black version is the alternative
   tagline: ["We don't just manufacture.", 'We engineer.'], // shown on two lines under the hero logo
   claim: ['Precision Engineered', 'Cooler Motors & Pumps'], // hero headline; the second part is muted
   supporting: 'Manufactured for consistent performance. Built for lasting partnerships.', // the line under the hero headline
@@ -43,7 +43,7 @@ export const pages = {
   contact: '/contact',
 }
 
-// Real figures only — these stay as XX until confirmed.
+// Real figures only — these stay as XX until confirmed. A figure with an X in it is kept off the live site (TrustStrip).
 export const stats = [
   { value: 'XX+', label: 'Years manufacturing' },
   { value: 'XX lakh+', label: 'Motors made' },
@@ -156,7 +156,7 @@ export const reasons = [
   },
 ]
 
-// Exploded-view parts of the H Frame motor. `brand`: the branded component used, or null.
+// Exploded-view parts of the H Frame motor. `brand`: the branded component used, or null (no tag on the live site).
 // `thumb`: small photo shown in the parts list.
 export const parts = [
   {

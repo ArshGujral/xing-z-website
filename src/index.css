@@ -1,5 +1,22 @@
-@import url('https://db.onlinewebfonts.com/c/08e020de1811ec4489f82d1247a42c09?family=Helvetica+Now+Text');
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@700&display=swap');
+/* The two typefaces are declared here, not pulled in with @import: an import keeps the whole page blank until the font
+   host answers. Like this the text shows at once in a system font and changes over as each file arrives.
+   Helvetica Now Text comes from the same host as before, and vite.config.js preloads this same file. */
+@font-face {
+  font-family: 'Helvetica Now Text';
+  src: url('https://db.onlinewebfonts.com/t/08e020de1811ec4489f82d1247a42c09.woff2') format('woff2'),
+    url('https://db.onlinewebfonts.com/t/08e020de1811ec4489f82d1247a42c09.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Lato Bold, for the tagline. SIL Open Font License 1.1; the notice is in the file's own metadata. */
+@font-face {
+  font-family: 'Lato';
+  src: url('./fonts/lato-700-latin.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 @tailwind base;
 @tailwind components;
@@ -27,7 +44,7 @@
   --hush: radial-gradient(ellipse 45% 55% at 50% 48%, rgba(2, 8, 8, 0.7) 0%, rgba(2, 8, 8, 0.35) 55%, transparent 100%),
     linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1));
   --hush-wide: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(2, 8, 8, 0.6) 0%, rgba(2, 8, 8, 0.3) 60%, rgba(2, 8, 8, 0.1) 100%);
-  --copper-text: linear-gradient(180deg, #a0d5cd 0%, #66a99e 55%, #229784 100%);
+  --accent-text: linear-gradient(180deg, #a0d5cd 0%, #66a99e 55%, #229784 100%);
   color-scheme: dark;
 }
 
@@ -50,7 +67,7 @@ html[data-theme='light'] {
   --stage: radial-gradient(ellipse at center, #ffffff 0%, #eefaf8 55%, #dcf1ee 100%);
   --hush: radial-gradient(ellipse 45% 55% at 50% 48%, rgba(243, 251, 250, 0.88) 0%, rgba(243, 251, 250, 0.5) 55%, transparent 100%);
   --hush-wide: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(243, 251, 250, 0.7) 0%, rgba(243, 251, 250, 0.4) 60%, rgba(243, 251, 250, 0.15) 100%);
-  --copper-text: linear-gradient(180deg, #229784 0%, #1a7a6b 55%, #145f53 100%);
+  --accent-text: linear-gradient(180deg, #229784 0%, #1a7a6b 55%, #145f53 100%);
   color-scheme: light;
 }
 
@@ -240,8 +257,8 @@ html[data-theme='light'] .glass-thumb {
     0 calc(3px + 6px * var(--lens, 0)) calc(10px + 12px * var(--lens, 0)) rgba(20, 60, 52, 0.18);
 }
 
-.text-copper {
-  background: var(--copper-text);
+.text-accent-gradient {
+  background: var(--accent-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

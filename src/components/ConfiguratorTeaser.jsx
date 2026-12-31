@@ -18,7 +18,7 @@ function StagePhoto() {
       alt="Xing-Z exhaust motor"
       width="476"
       height="900"
-      className="absolute inset-0 w-full h-full object-contain p-10 sm:p-14 drop-shadow-[0_24px_30px_rgba(0,0,0,0.45)] light:drop-shadow-[0_18px_24px_rgba(20,70,62,0.2)]"
+      className="absolute inset-0 w-full h-full object-contain p-5 sm:p-14 drop-shadow-[0_24px_30px_rgba(0,0,0,0.45)] light:drop-shadow-[0_18px_24px_rgba(20,70,62,0.2)]"
     />
   )
 }
@@ -90,7 +90,7 @@ export default function ConfiguratorTeaser() {
             <Box className="w-3.5 h-3.5" aria-hidden="true" />
             <a href={configuratorHref} className="hover:text-white underline-offset-4 hover:underline">{name}</a>
           </p>
-          <div ref={stageRef} className="relative mt-2 aspect-[4/3] md:aspect-[3/2] max-h-[25rem] overflow-hidden rounded-2xl">
+          <div ref={stageRef} className="relative mt-2 aspect-square sm:aspect-[4/3] md:aspect-[3/2] max-h-[25rem] overflow-hidden rounded-2xl">
             {product && nearStage ? (
               <Suspense fallback={EXHAUST_PHOTO ? <StagePhoto /> : <PreviewStatus />}>
                 <ModelViewer modelId={featured.family.model} product={product} photo={EXHAUST_PHOTO} alt={`Xing-Z ${name}`} preview />

@@ -1,16 +1,16 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-26T12:00:00Z",
+  "generatedAt": "2026-12-31T12:00:00Z",
   "title": "Design System: Xing-Z",
   "extensions": {
     "colorMeta": {
-      "night-ink": { "role": "neutral", "displayName": "Night Ink", "tonalRamp": ["#050303", "#0a0706", "#140e0b", "#221914", "#3a2c24", "#5a463a", "#8a7465", "#c9b9ad"] },
-      "ember-panel": { "role": "neutral", "displayName": "Ember Panel", "tonalRamp": ["#140e0b", "#1f1713", "#2c221c", "#3d3027", "#544337", "#735d4d", "#9c8573", "#cdbcae"] },
-      "copper-glow": { "role": "primary", "displayName": "Copper Glow", "tonalRamp": ["#3e1608", "#6a2a12", "#8e3f22", "#b85a33", "#d9774f", "#e39a73", "#f0ad87", "#f6c3a4"] },
-      "forged-copper": { "role": "primary", "displayName": "Forged Copper", "tonalRamp": ["#3e1608", "#5a2410", "#7a3416", "#8a3d1c", "#a8522c", "#b5582f", "#c8683c", "#e39a73"] },
+      "night-pine": { "role": "neutral", "displayName": "Night Pine", "tonalRamp": ["#030707", "#050a0a", "#080f0f", "#122422", "#1f3835", "#3f5d59", "#7d9591", "#bccbc8"] },
+      "pine-panel": { "role": "neutral", "displayName": "Pine Panel", "tonalRamp": ["#080f0f", "#0c1917", "#122422", "#1b322f", "#2a4743", "#45665f", "#7b9791", "#bccbc8"] },
+      "current-teal": { "role": "primary", "displayName": "Current Teal", "tonalRamp": ["#06231f", "#0c3d35", "#145f53", "#1a7a6b", "#229784", "#66a99e", "#a0d5cd", "#d3ebe7"] },
+      "deep-teal": { "role": "primary", "displayName": "Deep Teal", "tonalRamp": ["#041a17", "#0a332c", "#0f4a40", "#145f53", "#1a7a6b", "#229784", "#66a99e", "#a0d5cd"] },
       "spark-white": { "role": "neutral", "displayName": "Spark White", "tonalRamp": ["#262626", "#474747", "#6b6b6b", "#8f8f8f", "#b3b3b3", "#d6d6d6", "#ededed", "#ffffff"] },
-      "daylight-paper": { "role": "neutral", "displayName": "Daylight Paper", "tonalRamp": ["#5c5248", "#8a7f74", "#b3a99e", "#d4cabf", "#e9dfd3", "#ece4db", "#f1eae2", "#f8f4ef"] },
-      "workshop-ink": { "role": "neutral", "displayName": "Workshop Ink", "tonalRamp": ["#0d0906", "#211711", "#3a2c22", "#574537", "#78624f", "#9c8570", "#c4b19f", "#e8ddd2"] },
+      "mint-paper": { "role": "neutral", "displayName": "Mint Paper", "tonalRamp": ["#4b5f5b", "#788d89", "#a3b6b2", "#c4d6d2", "#d3e6e2", "#def0ed", "#e6f5f3", "#f3fbfa"] },
+      "pine-ink": { "role": "neutral", "displayName": "Pine Ink", "tonalRamp": ["#050a0a", "#0a1f1c", "#1a332f", "#324b47", "#536b67", "#7d9591", "#a9bdb9", "#d6e3e0"] },
       "whatsapp-green": { "role": "tertiary", "displayName": "WhatsApp Green", "tonalRamp": ["#06331a", "#0c5a2e", "#128c45", "#1fb458", "#25d366", "#5fe08e", "#9aecb7", "#d4f8e2"] }
     },
     "typographyMeta": {
@@ -18,16 +18,17 @@
       "headline": { "displayName": "Headline", "purpose": "Section headings with a muted second half." },
       "title": { "displayName": "Title", "purpose": "Card titles, part names, button labels." },
       "body": { "displayName": "Body", "purpose": "Running text at 60-80% foreground." },
-      "label": { "displayName": "Label", "purpose": "Copper uppercase label above each section heading." },
+      "label": { "displayName": "Label", "purpose": "Teal uppercase label above each section heading." },
       "tagline": { "displayName": "Tagline", "purpose": "Lato capitals under the hero logo only." }
     },
     "shadows": [
       { "name": "docked-bar", "value": "inset 0 1px 1px rgba(255,255,255,0.1), 0 10px 30px rgba(0,0,0,0.35)", "purpose": "The glass nav bar once the logo has docked." },
-      { "name": "product-floor", "value": "drop-shadow(0 14px 22px rgba(0,0,0,0.55))", "purpose": "Seats a cut-out motor photo on its card." }
+      { "name": "product-floor", "value": "drop-shadow(0 14px 22px rgba(0,0,0,0.55))", "purpose": "Stands a cut-out motor photo on the shared floor line." }
     ],
     "motion": [
       { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Exploded motor, mobile menu, dropdowns." },
       { "name": "logo-dock", "value": "scroll-linked, eased (1-(1-t)^4), 100ms smoothing", "purpose": "Hero logo gliding into the nav bar." },
+      { "name": "glass-lens", "value": "550ms glide with about 1% overshoot", "purpose": "The lens that slides along the nav rail to the current section." },
       { "name": "theme-crossfade", "value": "400ms colour transition", "purpose": "Switching between dark and light themes." }
     ],
     "breakpoints": [
@@ -44,65 +45,71 @@
       "refersTo": "button-primary",
       "description": "The one solid action in an area; always opens WhatsApp.",
       "html": "<a class=\"ds-btn-primary\" href=\"#\">Get a quote on WhatsApp</a>",
-      "css": ".ds-btn-primary { display: inline-block; padding: 12px 24px; border-radius: 9999px; background: #ffffff; color: #0a0706; font: 600 14px/1.2 'Helvetica Now Text', -apple-system, sans-serif; text-decoration: none; transition: background-color 0.2s; } .ds-btn-primary:hover { background: rgba(255,255,255,0.9); } .ds-btn-primary:focus-visible { outline: 2px solid #e39a73; outline-offset: 3px; }"
+      "css": ".ds-btn-primary { display: inline-block; padding: 12px 24px; border-radius: 16px; background: #ffffff; color: #050a0a; font: 600 14px/1.2 'Helvetica Now Text', -apple-system, sans-serif; text-decoration: none; transition: background-color 0.2s; } .ds-btn-primary:hover { background: rgba(255,255,255,0.9); } .ds-btn-primary:focus-visible { outline: 2px solid #a0d5cd; outline-offset: 2px; }"
     },
     {
       "name": "Glass Button",
       "kind": "button",
       "refersTo": "button-glass",
-      "description": "Secondary actions and the bar's quote link, floating as liquid glass.",
+      "description": "Secondary actions, floating as liquid glass.",
       "html": "<a class=\"ds-btn-glass\" href=\"#\">See the range</a>",
-      "css": ".ds-btn-glass { position: relative; overflow: hidden; display: inline-block; padding: 12px 24px; border-radius: 9999px; color: #ffffff; background: rgba(255,255,255,0.01); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); box-shadow: inset 0 1px 1px rgba(255,255,255,0.1); font: 600 14px/1.2 'Helvetica Now Text', -apple-system, sans-serif; text-decoration: none; transition: background-color 0.2s; } .ds-btn-glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px; background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0.15) 20%, transparent 40%, transparent 60%, rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; } .ds-btn-glass:hover { background: rgba(255,255,255,0.1); } .ds-btn-glass:focus-visible { outline: 2px solid #e39a73; outline-offset: 3px; }"
+      "css": ".ds-btn-glass { position: relative; overflow: hidden; display: inline-block; padding: 12px 24px; border-radius: 16px; color: #ffffff; background: rgba(255,255,255,0.01); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); box-shadow: inset 0 1px 1px rgba(255,255,255,0.1); font: 600 14px/1.2 'Helvetica Now Text', -apple-system, sans-serif; text-decoration: none; transition: background-color 0.2s; } .ds-btn-glass::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px; background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0.15) 20%, transparent 40%, transparent 60%, rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; } .ds-btn-glass:hover { background: rgba(255,255,255,0.1); } .ds-btn-glass:focus-visible { outline: 2px solid #a0d5cd; outline-offset: 2px; }"
     },
     {
       "name": "Navigation Bar",
       "kind": "nav",
       "refersTo": "nav-bar",
-      "description": "Floating glass bar with the docked logo, links and the quote action.",
-      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">XING-Z</span><span class=\"ds-nav-links\"><a href=\"#\">Range</a><a href=\"#\">Why Xing-Z</a><a href=\"#\">Inside the Motor</a></span><a class=\"ds-nav-cta\" href=\"#\">Get a quote</a></nav>",
-      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; padding: 0 24px; border-radius: 16px; background: rgba(12,8,6,0.55); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.1), 0 10px 30px rgba(0,0,0,0.35); font: 500 14px 'Helvetica Now Text', -apple-system, sans-serif; color: #ffffff; } .ds-nav-logo { font-weight: 700; letter-spacing: -0.02em; font-size: 18px; } .ds-nav-links { display: flex; gap: 24px; } .ds-nav-links a { color: rgba(255,255,255,0.9); text-decoration: none; transition: color 0.2s; } .ds-nav-links a:hover, .ds-nav-links a:focus-visible { color: #ffffff; } .ds-nav-cta { padding: 8px 20px; border-radius: 9999px; color: #ffffff; text-decoration: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.3); } .ds-nav-cta:hover { background: rgba(255,255,255,0.1); }"
+      "description": "Floating glass bar with the docked logo, a brushed-metal rail of links and the metal quote button.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">XING-Z</span><span class=\"ds-nav-rail\"><a href=\"#\">Range</a><a class=\"on\" href=\"#\">Why Xing-Z</a><a href=\"#\">Inside the Motor</a></span><a class=\"ds-nav-cta\" href=\"#\">Get a quote</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; padding: 0 24px; border-radius: 16px; background: rgba(6,14,13,0.55); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); box-shadow: inset 0 1px 1px rgba(255,255,255,0.1), 0 10px 30px rgba(0,0,0,0.35); font: 600 11px 'Helvetica Now Text', -apple-system, sans-serif; color: #ffffff; } .ds-nav-logo { font-weight: 700; letter-spacing: -0.02em; font-size: 18px; } .ds-nav-rail { display: flex; gap: 2px; padding: 4px; border-radius: 14px; background: linear-gradient(180deg, #262c2b, #141817); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -1px 0 rgba(0,0,0,0.55), 0 8px 20px rgba(0,0,0,0.35); } .ds-nav-rail a { padding: 10px 12px; border-radius: 10px; color: rgba(225,232,230,0.72); text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; transition: color 0.25s; } .ds-nav-rail a:hover, .ds-nav-rail a:focus-visible, .ds-nav-rail .on { color: #ffffff; } .ds-nav-rail .on { background: linear-gradient(180deg, #4a5452, #262c2b 55%, #343c3a); box-shadow: inset 0 1px 0.5px rgba(255,255,255,0.55); } .ds-nav-cta { padding: 13px 16px; border-radius: 14px; color: #eef3f2; text-decoration: none; text-transform: uppercase; letter-spacing: 0.12em; background: linear-gradient(180deg, #303736, #181d1c); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), inset 0 -1px 0 rgba(0,0,0,0.6), 0 6px 16px rgba(0,0,0,0.35); } .ds-nav-cta:hover { filter: brightness(1.18); }"
     },
     {
       "name": "Option Chips",
       "kind": "chip",
       "refersTo": "chip-option",
-      "description": "Configurator finish / mount / speed options in a soft track.",
-      "html": "<div class=\"ds-chips\"><span class=\"ds-chip\">Graphite</span><span class=\"ds-chip ds-chip-on\">Silver</span><span class=\"ds-chip\">Copper</span></div>",
-      "css": ".ds-chips { display: inline-flex; padding: 4px; border-radius: 9999px; background: rgba(255,255,255,0.05); font: 500 12px 'Helvetica Now Text', -apple-system, sans-serif; } .ds-chip { padding: 4px 12px; border-radius: 9999px; color: rgba(255,255,255,0.6); transition: background-color 0.3s, color 0.3s; } .ds-chip:hover { color: #ffffff; } .ds-chip-on { background: #ffffff; color: #0a0706; }"
+      "description": "The configurator's options for a range.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip\">1-speed</span><span class=\"ds-chip ds-chip-on\">3-speed</span></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; font: 500 14px 'Helvetica Now Text', -apple-system, sans-serif; } .ds-chip { padding: 6px 14px; border-radius: 16px; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.85); transition: background-color 0.2s, color 0.2s; } .ds-chip:hover { background: rgba(255,255,255,0.12); color: #ffffff; } .ds-chip-on { background: #ffffff; color: #050a0a; }"
     },
     {
-      "name": "Range Card",
+      "name": "Reason Card",
       "kind": "card",
       "refersTo": "card",
-      "description": "A motor line: photo on a warm spotlight, name, use, and a copper WhatsApp link.",
-      "html": "<article class=\"ds-card\"><div class=\"ds-card-media\"></div><div class=\"ds-card-body\"><h3>H Frame motors</h3><p>H-frame mounting for rigid, low-vibration installs.</p><a href=\"#\">Get prices on WhatsApp ↗</a></div></article>",
-      "css": ".ds-card { max-width: 320px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02); color: #ffffff; font-family: 'Helvetica Now Text', -apple-system, sans-serif; transition: border-color 0.2s; } .ds-card:hover { border-color: rgba(217,119,79,0.5); } .ds-card-media { aspect-ratio: 4 / 3; background: radial-gradient(ellipse at 50% 62%, rgba(217,119,79,0.2), transparent 65%); } .ds-card-body { padding: 20px 24px 24px; } .ds-card-body h3 { margin: 0; font-size: 18px; font-weight: 500; } .ds-card-body p { margin: 8px 0 16px; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.6); } .ds-card-body a { color: #e39a73; font-size: 14px; font-weight: 500; text-decoration: none; } .ds-card-body a:hover { color: #f6c3a4; }"
+      "description": "A flat card with a teal icon tile, used for the reasons to buy and the parts list.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-card-icon\"></span><h3>Tested before dispatch</h3><p>Every motor is tested before it leaves.</p></article>",
+      "css": ".ds-card { max-width: 320px; padding: 24px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02); color: #ffffff; font-family: 'Helvetica Now Text', -apple-system, sans-serif; transition: border-color 0.2s; } .ds-card:hover { border-color: rgba(34,151,132,0.5); } .ds-card-icon { display: block; width: 44px; height: 44px; border-radius: 12px; background: rgba(34,151,132,0.15); border: 1px solid rgba(34,151,132,0.3); } .ds-card h3 { margin: 20px 0 0; font-size: 18px; font-weight: 500; } .ds-card p { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.6); }"
     }
   ],
   "narrative": {
-    "northStar": "Copper & Current",
-    "overview": "The site holds two things in balance: the material and the electricity it carries. Copper arrives as glossy, braided cable lying across a near-black stage, and the current shows as small sparks and pulses running along it. Everything else stays out of the way, so the interface reads sleek, modern and minimal: one quiet sans-serif, flat dark grounds, and copper used as light rather than as decoration.\n\nPanels and controls are glassy and light. They float over the copper as liquid glass, with a bright top-and-bottom edge and a faint blur, so the material always shows through. The logo starts large in the hero and glides into a glass bar that stays at the top of the screen. A light theme carries the same system on warm paper, with darker copper for contrast and the copper logo.",
+    "northStar": "Teal & Current",
+    "overview": "The site is one electric teal moving through the dark. It is the teal of the Xing-Z pump and of the painted motor shafts, carried into the logo, the accents and the slow glowing filaments behind the hero. Everything else stays out of the way, so the interface reads sleek, modern and minimal: one quiet sans-serif, flat near-black grounds, and teal used as light rather than as decoration.\n\nThe products are the heroes. Real photos of black housings stand on the page at their true relative sizes, as large as the screen allows, with nothing competing beside them.\n\nPanels and controls are glass and brushed metal. Panels float as liquid glass, with a bright top-and-bottom edge and a faint blur, so the backdrop shows through. The logo starts large in the hero and glides into a glass bar that stays at the top of the screen. A light theme carries the same system on pale mint, with a deeper teal for contrast and the teal logo.",
     "keyCharacteristics": [
-      "Near-black stage (dark) or warm paper (light), never a mid-tone ground.",
-      "Copper is the only accent; electricity is blue-white in the dark and deep blue in the light.",
+      "Near-black stage (dark) or pale mint (light), never a mid-tone ground.",
+      "Teal is the only accent.",
+      "Real product photos, as large as the screen allows.",
       "One typeface for everything except the tagline.",
-      "Glass for floating chrome, solid white for the one primary action.",
-      "Motion is purposeful: the sparking wires, the docking logo, the exploding motor."
+      "Glass for floating chrome, brushed metal for the header's controls, one solid button for the primary action.",
+      "Motion is purposeful: the drifting filaments, the docking logo, the range row, the exploding motor."
     ],
     "rules": [
-      { "name": "The One Metal Rule", "body": "Copper is the only accent. No second brand hue; status and the WhatsApp button are the only other colours on the page.", "section": "colors" },
-      { "name": "The Foreground Token Rule", "body": "Text, borders and faint fills use the theme foreground (`--fg`) at an alpha, never a fixed white or black, so both themes come from the same classes.", "section": "colors" },
+      { "name": "The One Accent Rule", "body": "Teal is the only accent. No second brand hue; the WhatsApp button is the only other colour on the page. The earlier copper look was removed at the owner's request: don't bring it back. The drawn motor windings are the one exception: the owner wants them copper.", "section": "colors" },
+      { "name": "The Foreground Token Rule", "body": "Text, borders and faint fills use the theme foreground (`--fg`, reached as `white` in the classes) at an alpha, never a fixed white or black, so both themes come from the same classes.", "section": "colors" },
       { "name": "The Single Voice Rule", "body": "Helvetica Now Text everywhere; Lato never leaves the tagline.", "section": "typography" },
-      { "name": "The Glass-Not-Shadow Rule", "body": "Anything that floats is glass. Shadows are kept for the docked bar and the product floors.", "section": "elevation" }
+      { "name": "The Never-Wait Rule", "body": "Fonts must not hold back the page. They are declared in `src/index.css` with `font-display: swap`, never pulled in with `@import`.", "section": "typography" },
+      { "name": "The Products-Come-First Rule", "body": "On phones the product photo takes all the height the text can spare, and the product's name and \"Get prices on WhatsApp\" stay on the same screen. Text gives way before the photo does.", "section": "layout" },
+      { "name": "The Fit-The-Laptop Rule", "body": "A section reached from the nav should fit a 1366×607 laptop screen when it can. Check phones at their real browser heights too (390×664, 360×640): the browser's bars take about 180px that a plain device size hides.", "section": "layout" },
+      { "name": "The Glass-Not-Shadow Rule", "body": "Anything that floats is glass. Shadows are kept for the docked bar, the metal controls and the product floors.", "section": "elevation" }
     ],
     "dos": [
-      "Do keep copper as the only accent, Copper Glow in dark and Forged Copper in light.",
+      "Do keep teal as the only accent, Current Teal in dark and Deep Teal in light.",
       "Do build colours from the theme tokens (`--fg`, `--page`, `--accent`) so both themes follow.",
+      "Do give product photos the most room on the screen, on phones above all.",
       "Do float chrome as liquid glass, with its bright top and bottom edge.",
-      "Do keep one solid white pill as the primary action and route it to WhatsApp.",
-      "Do use the copper logo in light mode and the white logo in dark mode."
+      "Do keep one solid button as the primary action and route it to WhatsApp.",
+      "Do use the teal logo in light mode and the white logo in dark mode."
     ],
     "donts": [
+      "Don't bring copper back as an accent, a logo or a backdrop, and don't take it off the drawn windings.",
       "Don't add a second typeface beyond Helvetica Now Text and the Lato tagline.",
       "Don't add shadows to cards or panels at rest.",
       "Don't introduce a second accent hue; WhatsApp green stays on the WhatsApp button.",

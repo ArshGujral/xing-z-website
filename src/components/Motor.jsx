@@ -3,7 +3,6 @@ import { useId } from 'react'
 const FINISHES = {
   Graphite: ['#5a5f66', '#1d1f23'],
   Silver: ['#e1e4e8', '#80868d'],
-  Copper: ['#f0ad87', '#8e3f1f'],
 }
 
 const fade = (on) => ({ opacity: on ? 1 : 0, transition: 'opacity 0.5s ease' })
@@ -31,7 +30,7 @@ export default function Motor({
   const copper = `url(#${id}c)`
 
   return (
-    <svg viewBox="0 0 260 170" className={className} aria-hidden="true">
+    <svg viewBox="0 0 260 170" preserveAspectRatio="xMidYMax meet" className={className} aria-hidden="true">
       <defs>
         <linearGradient id={`${id}b`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" style={tone(lo)} />
@@ -63,7 +62,7 @@ export default function Motor({
       <ellipse cx="135" cy="156" rx="112" ry="9" fill={`url(#${id}g)`} />
 
       {/* Air rush for high-speed variants */}
-      <g style={fade(fast)} stroke="#e39a73" strokeWidth="2" strokeLinecap="round" strokeDasharray="14 26">
+      <g style={fade(fast)} stroke="#66a99e" strokeWidth="2" strokeLinecap="round" strokeDasharray="14 26">
         <line className="animate-speed-dash" x1="4" y1="70" x2="44" y2="70" />
         <line className="animate-speed-dash" x1="12" y1="84" x2="46" y2="84" />
         <line className="animate-speed-dash" x1="4" y1="98" x2="44" y2="98" />
@@ -97,8 +96,8 @@ export default function Motor({
       {[69, 81, 93].map((y) => (
         <rect key={y} x="80" y={y} width="80" height="4" style={solid} />
       ))}
-      <rect x="128" y="112" width="34" height="9" rx="2" fill="#d8d2c8" />
-      <text x="145" y="118.6" textAnchor="middle" fontSize="6" fontWeight="700" fill="#2a2420" letterSpacing="0.5">
+      <rect x="128" y="112" width="34" height="9" rx="2" fill="#d3dad8" />
+      <text x="145" y="118.6" textAnchor="middle" fontSize="6" fontWeight="700" fill="#1c2624" letterSpacing="0.5">
         {plate}
       </text>
 
