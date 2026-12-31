@@ -54,7 +54,7 @@ The owner has, but has not yet supplied:
 - real numbers (years in business, motors made, cities served);
 - specifications for each model.
 
-Until they arrive, the site must not show invented numbers, quotes, partner logos or specs. Contact details (phone, WhatsApp number, email, address, GSTIN) are placeholders in `src/content/site.js`.
+Until they arrive, the site must not show invented numbers, quotes, partner logos or specs. The numbers strip and the empty "Add brand" tags show only in `npm run dev`; each appears on the live site once its real value is in `src/content/site.js`. The contact details there (phone, WhatsApp number, email, address, GSTIN) are the owner's real ones.
 
 ## Product Principles
 

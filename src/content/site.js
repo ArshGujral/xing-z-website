@@ -43,7 +43,7 @@ export const pages = {
   contact: '/contact',
 }
 
-// Real figures only — these stay as XX until confirmed.
+// Real figures only — these stay as XX until confirmed. A figure with an X in it is kept off the live site (TrustStrip).
 export const stats = [
   { value: 'XX+', label: 'Years manufacturing' },
   { value: 'XX lakh+', label: 'Motors made' },
@@ -156,7 +156,7 @@ export const reasons = [
   },
 ]
 
-// Exploded-view parts of the H Frame motor. `brand`: the branded component used, or null.
+// Exploded-view parts of the H Frame motor. `brand`: the branded component used, or null (no tag on the live site).
 // `thumb`: small photo shown in the parts list.
 export const parts = [
   {

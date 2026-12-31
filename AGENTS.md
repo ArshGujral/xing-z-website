@@ -22,7 +22,7 @@ page ends in a WhatsApp conversation. Read these before any design or copy chang
 
 ## Where things live
 
-- `src/content/site.js`: site copy, contact details (placeholders until the owner supplies real ones), `asset()`.
+- `src/content/site.js`: site copy, contact details, `asset()`. Figures still marked XX show only in `npm run dev`.
 - `src/components/`: home-page sections. `src/pages/`: page roots (Home, Configurator, Admin).
 - `public/catalogue.json`: the product catalogue (names, codes, options; never prices). The admin panel edits it.
 - `src/admin/github.js`: the admin panel's only backend, the GitHub contents API on this repo.

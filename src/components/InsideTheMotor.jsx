@@ -409,13 +409,16 @@ export default function InsideTheMotor() {
                     </span>
                     <h3 className="text-white text-sm font-medium leading-snug">{part.name}</h3>
                     {part.brand ? (
-                      <span className="ml-auto flex-none rounded-full bg-[#229784]/15 border border-[#229784]/40 px-2 py-0.5 text-[10px] text-accent-soft">
+                      <span className="ml-auto flex-none rounded-full bg-[#229784]/15 border border-[#229784]/40 px-2 py-0.5 text-[11px] text-accent-soft light:text-accent-hi">
                         {part.brand}
                       </span>
                     ) : (
-                      <span className="ml-auto flex-none rounded-full border border-dashed border-white/20 px-2 py-0.5 text-[10px] text-white/60">
-                        Add brand
-                      </span>
+                      // A reminder for the owner while editing; customers never see it.
+                      import.meta.env.DEV && (
+                        <span className="ml-auto flex-none rounded-full border border-dashed border-white/20 px-2 py-0.5 text-[10px] text-white/60">
+                          Add brand
+                        </span>
+                      )
                     )}
                   </div>
                   <p className="mt-1 text-white/60 text-xs leading-snug">{part.role}</p>
