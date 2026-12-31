@@ -238,15 +238,26 @@ function useActiveSection(hrefs) {
 function NavItem({ item, isOpen, isActive, onOpen, onClose, onPick }) {
   const hasDropdown = Boolean(item.items)
   const Icon = NAV_ICONS[item.href]
+  const linkRef = useRef(null)
+  // The menu opens on hover and when the keyboard reaches the link; it closes once either leaves, or on Escape.
+  const menu = hasDropdown && {
+    onMouseEnter: () => onOpen(item.label),
+    onMouseLeave: onClose,
+    onFocus: (e) => e.target.matches(':focus-visible') && onOpen(item.label),
+    onBlur: (e) => !e.currentTarget.contains(e.relatedTarget) && onClose(),
+    onKeyDown: (e) => {
+      if (e.key !== 'Escape') return
+      linkRef.current.focus()
+      onClose()
+    },
+  }
 
   return (
-    <div
-      className="relative"
-      onMouseEnter={() => hasDropdown && onOpen(item.label)}
-      onMouseLeave={() => hasDropdown && onClose()}
-    >
+    <div className="relative" {...menu}>
       <a
+        ref={linkRef}
         href={item.href}
+        aria-expanded={hasDropdown ? isOpen : undefined}
         data-active={isActive}
         aria-current={isActive ? 'location' : undefined}
         onClick={() => onPick(item.href)}
@@ -267,6 +278,7 @@ function NavItem({ item, isOpen, isActive, onOpen, onClose, onPick }) {
             <a
               key={sub.label}
               href={sub.href}
+              onClick={onClose}
               className="block px-3 py-2 text-white/80 hover:text-white text-sm rounded-lg hover:bg-white/5 transition-colors"
             >
               {sub.label}
@@ -282,6 +294,24 @@ export default function Hero() {
   const [openDropdown, setOpenDropdown] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const closeMobile = () => setMobileOpen(false)
+  const headerRef = useRef(null)
+  const menuButtonRef = useRef(null)
+  // The phone menu also closes on Escape, and when the page outside it is touched.
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return
+      closeMobile()
+      menuButtonRef.current.focus()
+    }
+    const onDown = (e) => !headerRef.current.contains(e.target) && closeMobile()
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onDown)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onDown)
+    }
+  }, [mobileOpen])
   const { theme } = useTheme()
   const logoSrc = theme === 'light' ? brand.logoOnLight : brand.logoSrc
   // The Range menu lists whatever ranges the catalogue holds.
@@ -305,7 +335,7 @@ export default function Hero() {
     <>
       {/* Held off the top edge (and below the iPhone status bar) instead of padded down from it: Safari paints
           the status bar area solid when a fixed element touches the top, and this way the page shows through. */}
-      <header className="fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-50 px-3 sm:px-4">
+      <header ref={headerRef} className="fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-50 px-3 sm:px-4">
         <nav ref={barRef} className="relative">
           {/* The glass sits behind the bar's contents rather than around them, so dropdowns aren't clipped by it. */}
           <div aria-hidden="true" data-solid={docked} className="nav-glass liquid-glass !absolute inset-0 rounded-2xl" />
@@ -352,10 +382,12 @@ export default function Hero() {
               <AluRatesLink />
               <ThemeToggle />
               <button
+                ref={menuButtonRef}
                 className="relative w-9 h-9 flex items-center justify-center text-white"
                 onClick={() => setMobileOpen((open) => !open)}
                 aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={mobileOpen}
+                aria-controls="phone-menu"
               >
                 <Menu
                   className={`absolute w-6 h-6 transition-all duration-300 ${
@@ -382,18 +414,20 @@ export default function Hero() {
           <img src={logoSrc} alt={brand.name} {...LOGO} draggable="false" className="block w-full h-auto" />
         </a>
 
-        {/* Mobile menu */}
+        {/* Mobile menu. `invisible` while closed, so the keyboard skips its links. The links' padding (taken back by the
+            negative margin) fills the gaps between them, so a tap between two lines still lands on one. */}
         <div
+          id="phone-menu"
           className={`xl:hidden absolute left-3 right-3 sm:left-4 sm:right-4 top-full mt-2 z-10 max-h-[calc(100svh-6rem-env(safe-area-inset-top))] overflow-y-auto bg-panel/95 backdrop-blur-xl rounded-2xl p-6 transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             mobileOpen
-              ? 'opacity-100 translate-y-0 pointer-events-auto'
-              : 'opacity-0 -translate-y-4 pointer-events-none'
+              ? 'visible opacity-100 translate-y-0'
+              : 'invisible opacity-0 -translate-y-4 pointer-events-none'
           }`}
         >
           <div className="flex flex-col gap-4">
             {menu.map((item) => (
               <div key={item.label}>
-                <a href={item.href} onClick={closeMobile} className="block text-white text-base font-medium">
+                <a href={item.href} onClick={closeMobile} className="block py-2 -my-2 text-white text-base font-medium">
                   {item.label}
                 </a>
                 {item.items && (
@@ -403,7 +437,7 @@ export default function Hero() {
                         key={sub.label}
                         href={sub.href}
                         onClick={closeMobile}
-                        className="text-white/70 hover:text-white text-sm transition-colors"
+                        className="py-1 -my-1 text-white/70 hover:text-white text-sm transition-colors"
                       >
                         {sub.label}
                       </a>
@@ -433,7 +467,7 @@ export default function Hero() {
         </div>
       </header>
 
-      <section id="top" className="relative h-svh min-h-[580px] w-full overflow-hidden">
+      <section id="top" aria-labelledby="hero-title" className="relative h-svh min-h-[580px] w-full overflow-hidden">
         <div className="absolute inset-0 bg-stage" />
         {/* The same teal filaments as the Dealers section, so the page opens and closes on one backdrop */}
         <NeuralNoise {...(theme === 'light' ? { base: '#1a7a6b', glow: '#229784', strength: 0.7 } : { base: '#229784', glow: '#a0d5cd', strength: 0.9 })} />
@@ -457,7 +491,7 @@ export default function Hero() {
             <span className="text-accent">{brand.tagline[1]}</span>
           </p>
 
-          <h1 data-intro className="mt-10 sm:mt-12 max-w-4xl text-white text-[2rem] sm:text-5xl lg:text-[3.5rem] leading-[1.08] tracking-[-0.02em] text-balance">
+          <h1 id="hero-title" data-intro className="mt-10 sm:mt-12 max-w-4xl text-white text-[2rem] sm:text-5xl lg:text-[3.5rem] leading-[1.08] tracking-[-0.02em] text-balance">
             {brand.claim[0]} <span className="text-white/60">{brand.claim[1]}</span>
           </h1>
 
