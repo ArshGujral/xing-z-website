@@ -8,6 +8,7 @@ import { useTheme } from '../theme.jsx'
 import { rangeMenu, useRanges } from '../ranges.js'
 import { gsap, useGSAP } from '../gsap.js'
 import { useGlassThumb } from '../useGlassThumb.js'
+import { LOADER_MIN_MS } from '../loader/hide.js'
 
 const tel = `tel:${contact.phone.replace(/\s/g, '')}`
 
@@ -17,10 +18,8 @@ const LOGO = { width: 873, height: 357 }
 const clamp01 = (t) => Math.min(1, Math.max(0, t))
 const lerp = (a, b, t) => a + (b - a) * t
 
-// The loading screen (src/loader/hide.js) stays up for at least this long; start the intro as it fades.
-const LOADER_MIN_MS = 900
-
-// Rise the hero's tagline, claim and buttons in as the loader fades. Under reduced motion they just appear.
+// Rise the hero's tagline, claim and buttons in as the loading screen fades (it stays up for at least LOADER_MIN_MS).
+// Under reduced motion they just appear.
 function useHeroIntro(scope) {
   useGSAP(
     () => {

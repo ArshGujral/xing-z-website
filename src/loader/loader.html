@@ -1,5 +1,12 @@
 <!-- Loading screen, injected into every page by vite.config.js so it paints before any JS or CSS loads.
-     Colours are inlined because index.css arrives with the bundle. Only transform and opacity animate. -->
+     Colours are inlined because index.css arrives with the bundle. Only transform and opacity animate.
+     The full run plays on the first page of a visit. On the pages after it the logo shows only if loading takes a while. -->
+<script>
+  try {
+    if (sessionStorage.getItem('xingz-visited')) document.documentElement.dataset.visited = ''
+    sessionStorage.setItem('xingz-visited', '1')
+  } catch (e) {}
+</script>
 <style>
   #xz-loader {
     --bg: #050a0a; --base: rgba(255, 255, 255, .14); --lit: #a0d5cd; --hot: #fff; --line: rgba(255, 255, 255, .1);
@@ -12,6 +19,7 @@
   #xz-loader.is-done { opacity: 0; visibility: hidden; }
   #xz-loader.is-done .xz-stack { transform: scale(1.04); }
   .xz-stack { display: grid; justify-items: center; gap: 28px; transition: transform .45s ease; }
+  [data-visited] .xz-stack { animation: xz-in .3s .5s backwards; }
   .xz-mark {
     position: relative; overflow: hidden; width: min(56vw, 230px); aspect-ratio: 873 / 357; background: var(--base);
     -webkit-mask: url(./xingz-logo-white.png) center / contain no-repeat; mask: url(./xingz-logo-white.png) center / contain no-repeat;
@@ -31,6 +39,7 @@
   @keyframes xz-run { from { transform: translateX(-110%); } 70%, to { transform: translateX(240%); } }
   @keyframes xz-spark { 0%, 62% { opacity: 0; } 72% { opacity: .85; } 100% { opacity: 0; } }
   @keyframes xz-line { from { transform: translateX(-100%); } 70%, to { transform: translateX(250%); } }
+  @keyframes xz-in { from { opacity: 0; } }
   @keyframes xz-out { to { opacity: 0; visibility: hidden; } }
   @media (prefers-reduced-motion: reduce) {
     .xz-current, .xz-line::after { display: none; }

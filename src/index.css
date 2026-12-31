@@ -1,5 +1,22 @@
-@import url('https://db.onlinewebfonts.com/c/08e020de1811ec4489f82d1247a42c09?family=Helvetica+Now+Text');
-@import url('https://fonts.googleapis.com/css2?family=Lato:wght@700&display=swap');
+/* The two typefaces are declared here, not pulled in with @import: an import keeps the whole page blank until the font
+   host answers. Like this the text shows at once in a system font and changes over as each file arrives.
+   Helvetica Now Text comes from the same host as before, and vite.config.js preloads this same file. */
+@font-face {
+  font-family: 'Helvetica Now Text';
+  src: url('https://db.onlinewebfonts.com/t/08e020de1811ec4489f82d1247a42c09.woff2') format('woff2'),
+    url('https://db.onlinewebfonts.com/t/08e020de1811ec4489f82d1247a42c09.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+/* Lato Bold, for the tagline. SIL Open Font License 1.1; the notice is in the file's own metadata. */
+@font-face {
+  font-family: 'Lato';
+  src: url('./fonts/lato-700-latin.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 @tailwind base;
 @tailwind components;
